@@ -3,7 +3,9 @@ import java.util.Scanner;
 import java.util.Random;
 
 
-int personajeJugador = -1;
+int playerCh = -1;
+int enemyCh = -1;
+
 
 // Datos personaje jugador
 String name = "";
@@ -89,18 +91,30 @@ public void inicioJuego() {
         System.out.println(line5);
     }
 
-    personajeJugador = scanNum(1,personajes(0));
-    personajes(personajeJugador);
+    playerCh = scanNum(1,personajes(0));
+    personajes(playerCh);
     System.out.println();
     System.out.println("--> Has escogido a " + name);
 }
 
-public void startBattle() {
 
- 
-Random r = new Random();
-int dado = r.nextInt(1, 7);
-int ataque = r.nextInt(10, 21);
+public void enemyCharacter() {
+    Random random = new Random();
+    enemyCh = random.nextInt(1, personajes(0));
+    sleep(15000000000L);
+    personajes(enemyCh);
+    System.out.println("¡¡ Vas a luchar contra " + name + " !!");
+}
+
+public void preBattle(){
+    
+}
+
+
+public void startBattle() {
+    Random random = new Random();
+    int dado = random.nextInt(1, 7);
+    int ataque = random.nextInt(10, 21);
 
 }
 
