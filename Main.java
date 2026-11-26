@@ -1,61 +1,180 @@
-// JavaMon (nintendo no me demandes)
-
+// PokeJava (nintendo no me demandes)
 import java.util.Scanner;
+import java.util.Random;
 
 
-String personajeJugador = "";
+int personajeJugador = -1;
 
-// Parámetros del personaje
+// Datos personaje jugador
+String name = "";
+
 String line1 = "";
 String line2 = "";
 String line3 = "";
 String line4 = "";
 String line5 = "";
 
+// Ataques
+int common1 = 0;
+int common2 = 0;
+int specialDamage = 0;
+
+// Estadisticas
+int defense = 0;
+int attack = 0;
+int speed = 0;
+
+
+
+
 void main(String[] args) {
-    
-    inicioJuego();
+    mainMenu(); // logo juego
+    inicioJuego(); // solicitar personaje
 
 
     
 }
 
 
-public void inicioJuego() {
+
+// ============================
+// === FUNCIONES AUXILIARES === 
+// (las que se usan mucho y son cortas, puramente lógica)
+
+public void sleep(long total) {
+    // This is the biggest chapuza ever made
+    long bruh = 0;
+    for(long i = 0; i < total; i++){
+        bruh += i;
+    }
+    if (bruh == -1) {System.out.println("lol");}
+}
+
+public int scanNum(int max, int min) {
     Scanner scan = new Scanner(System.in);
+    int input = scan.nextInt();
+    while (input < 1 || input > 3) {
+        System.out.print("Esa opción no existe. Elige 1, 2 o 3: ");
+        input = scan.nextInt();
+    }
+    scan.close();
+    return input;
+}
+
+
+
+// ============================
+// ===  FUNCIONES DE MENU   === 
+// (son más largas y procesan lógica)
+
+public void inicioJuego() {
+    
     // Comenzar con la presentación de los personajes y permitir escoger uno
-    for(int i = 1; i <= 2; i++){
+    System.out.println(" -------------------------------------");
+    System.out.println(" ---> Elije tu personaje (número) <---");
+    System.out.println(" -------------------------------------");
+    sleep(15000000000L);
+    for(int i = 1; i <= personajes(0); i++){
         // Carga personaje
-        cargarPersonaje(i);
+        personajes(i);
+        System.out.println();
 
         // Imprimir personaje
+        System.out.println(i + ". " + name);
+
         System.out.println(line1);
         System.out.println(line2);
         System.out.println(line3);
         System.out.println(line4);
         System.out.println(line5);
     }
-    personajeJugador = scan.next();
 
-    scan.close();
+    personajeJugador = scanNum(1,personajes(0));
+    personajes(personajeJugador);
+    System.out.println();
+    System.out.println("--> Has escogido a " + name);
 }
 
-public void cargarPersonaje(int indice){
-    switch (indice){
-        case 1: // Roca
-            line1 = "   [========]";
-            line2 = "   | (O) (O)|";
-            line3 = "   [========]";
-            line4 = "";
-            line5 = "";
+public void startBattle() {
+
+ 
+Random r = new Random();
+int dado = r.nextInt(1, 7);
+int ataque = r.nextInt(10, 21);
+
+}
+
+
+
+// ============================
+// ===        DATOS         === 
+// (almacenan a los personajes, logos, ataques, etc. No tienen lógica)
+
+public void mainMenu() {
+    System.out.println("██████╗  ██████╗ ██╗  ██╗███████╗     ██╗ █████╗ ██╗   ██╗ █████╗ ");
+    System.out.println("██╔══██╗██╔═══██╗██║ ██╔╝██╔════╝     ██║██╔══██╗██║   ██║██╔══██╗");
+    System.out.println("██████╔╝██║   ██║█████╔╝ █████╗       ██║███████║██║   ██║███████║");
+    System.out.println("██╔═══╝ ██║   ██║██╔═██╗ ██╔══╝  ██   ██║██╔══██║╚██╗ ██╔╝██╔══██║");
+    System.out.println("██║     ╚██████╔╝██║  ██╗███████╗╚█████╔╝██║  ██║ ╚████╔╝ ██║  ██║");
+    System.out.println("╚═╝      ╚═════╝ ╚═╝  ╚═╝╚══════╝ ╚════╝ ╚═╝  ╚═╝  ╚═══╝  ╚═╝  ╚═╝");
+    System.out.println();
+    sleep(10000000000L);
+}
+
+public int personajes(int indice){
+    switch (indice) {
+        case 0: // Hace como un lenght
+            return 3;
+        case 1:
+            name = "La Roca";
+            line1 = "    .---.__     ";
+            line2 = "  /  (O) (O)\\   ";
+            line3 = " |    .---.  |  ";
+            line4 = "  \\  '-----' /  ";
+            line5 = "   '-------'    ";
+
+            common1 = 1;
+            common2 = 2;
+            specialDamage = 1;
+
+            defense = 90;
+            attack = 70;
+            speed = 20;
             break;
 
-        case 2: // Gato
-            line1 = "     /\\_/\\";
-            line2 = "    ( o.o )";
-            line3 = "     > ^ <";
-            line4 = "";
-            line5 = "";
+        case 2:
+            name = "Gatoso";
+            line1 = "    /\\_____/\\   ";
+            line2 = "   /  o   o  \\  ";
+            line3 = "  ( ==  ^  == ) ";
+            line4 = "   )         (  ";
+            line5 = "  (           ) ";
+
+            common1 = 3;
+            common2 = 4;
+            specialDamage = 2;
+
+            defense = 40;
+            attack = 65;
+            speed = 85;
+            break;
+
+        case 3:
+            name = "Turbo";
+            line1 = "    _______     ";
+            line2 = "  //  ||\\ \\    ";
+            line3 = " _//__||_\\ \\___ ";
+            line4 = " )  _          )";
+            line5 = " '-(_)------(_)-'";
+
+            common1 = 5;
+            common2 = 6;
+            specialDamage = 3;
+
+            defense = 60;
+            attack = 80;
+            speed = 100;
             break;
     }
+    return 0;
 }
