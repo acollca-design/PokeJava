@@ -25,6 +25,8 @@ int specialDamage = 0;
 int defense = 0;
 int attack = 0;
 int speed = 0;
+int health = 0;
+int energy = 0;
 
 
 
@@ -168,6 +170,7 @@ public int personajes(int indice){
             defense = 90;
             attack = 70;
             speed = 20;
+            health = 150;
             break;
 
         case 2:
@@ -184,7 +187,8 @@ public int personajes(int indice){
 
             defense = 40;
             attack = 65;
-            speed = 85;
+            speed = 110;
+            health = 70;
             break;
 
         case 3:
@@ -202,6 +206,7 @@ public int personajes(int indice){
             defense = 60;
             attack = 80;
             speed = 100;
+            health = 125;
             break;
     }
     return 0;
