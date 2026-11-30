@@ -3,11 +3,18 @@ import java.util.Scanner;
 import java.util.Random;
 
 
+
+// Datos de partida
 int playerCh = -1;
+int playerHealth = -1;
+int playerEnergy = -1;
+
 int enemyCh = -1;
+int enemyHealth = -1;
+int enemyEnergy = -1;
 
 
-// Datos personaje jugador
+// Datos personaje
     String name = "";
 
     String line1 = "";
@@ -39,9 +46,9 @@ int consumedEnergy;
 void main(String[] args) {
     mainMenu(); // logo juego
     inicioJuego(); // solicitar personaje
-    enemyCharacter();
-    preBattle();
-
+    enemyCharacter(); // escoger el personaje rival
+    preBattle(); // enseñar la intro del combate
+    combate();
 
     
 }
@@ -90,7 +97,7 @@ public void inicioJuego() {
     System.out.println(" -------------------------------------");
     System.out.println(" ---> Elije tu personaje (número) <---");
     System.out.println(" -------------------------------------");
-    sleep(15000000000L);
+    sleep(1000000000L);
     for(int i = 1; i <= personajes(0); i++){
         // Carga personaje
         personajes(i);
@@ -108,7 +115,7 @@ public void inicioJuego() {
 
     playerCh = scanNum(1,personajes(0));
     personajes(playerCh);
-    System.out.println();
+    clean();
     System.out.println("--> Has escogido a " + name);
 }
 
@@ -116,26 +123,26 @@ public void inicioJuego() {
 public void enemyCharacter() {
     Random random = new Random();
     enemyCh = random.nextInt(1, personajes(0));
-    sleep(15000000000L);
+    sleep(1000000000L);
     personajes(enemyCh);
     System.out.println("¡¡ Vas a luchar contra " + name + " !!");
 }
 
 public void preBattle(){
-    clean();
-
-    personajes(playerCh); System.out.println(line1); System.out.print("          "); personajes(enemyCh); System.out.print(line1);
-    personajes(playerCh); System.out.println(line2); System.out.print("          "); personajes(enemyCh); System.out.print(line2);
-    personajes(playerCh); System.out.println(line3); System.out.print("          "); personajes(enemyCh); System.out.print(line3);
-    personajes(playerCh); System.out.println(line4); System.out.print("          "); personajes(enemyCh); System.out.print(line4);
-    personajes(playerCh); System.out.println(line5); System.out.print("          "); personajes(enemyCh); System.out.print(line5);
+    System.out.println();
+    personajes(playerCh); System.out.print(line1); System.out.print("     ╔╗  ╔╗╔═══╗     "); personajes(enemyCh); System.out.println(line1);
+    personajes(playerCh); System.out.print(line2); System.out.print("     ║╚╗╔╝║║╔═╗║     "); personajes(enemyCh); System.out.println(line2);
+    personajes(playerCh); System.out.print(line3); System.out.print("     ╚╗║║╔╝║╚══╗     "); personajes(enemyCh); System.out.println(line3);
+    personajes(playerCh); System.out.print(line4); System.out.print("      ║╚╝║ ╚══╗║     "); personajes(enemyCh); System.out.println(line4);
+    personajes(playerCh); System.out.print(line5); System.out.print("      ╚╗╔╝ ║╚═╝║     "); personajes(enemyCh); System.out.println(line5);
+    sleep(15000000000L);
 }
 
-
-public void startBattle() {
-    Random random = new Random();
-    int dado = random.nextInt(1, 7);
-    int ataque = random.nextInt(10, 21);
+public void combate(){
+    System.out.println("========================================");
+    System.out.println();
+    personajes(enemyCh); System.out.println("Rival: " + name);
+    System.out.println(enemyHealth + " / " + health);
 
 }
 
@@ -163,9 +170,9 @@ public int personajes(int indice) {
         case 1:
             name = "La Roca";
             line1 = "    .---.__      ";
-            line2 = "  /  (O) (O)\\   ";
+            line2 = "  /  (O) (O)\\    ";
             line3 = " |    .---.  |   ";
-            line4 = "  \\  '-----' /  ";
+            line4 = "  \\  '-----' /   ";
             line5 = "   '-------'     ";
 
             common1 = 1;
@@ -181,8 +188,8 @@ public int personajes(int indice) {
 
         case 2:
             name = "Gatoso";
-            line1 = "    /\\_____/\\   ";
-            line2 = "   /  o   o  \\   ";
+            line1 = "    /\\_____/\\    ";
+            line2 = "   /  o   o  \\    ";
             line3 = "  ( ==  ^  == )   ";
             line4 = "   )         (    ";
             line5 = "  (           )   ";
@@ -201,8 +208,8 @@ public int personajes(int indice) {
         case 3:
             name = "Turbo";
             line1 = "    _______       ";
-            line2 = "  //  ||\\ \\     ";
-            line3 = " _//__||_\\ \\___ ";
+            line2 = "  //  ||\\ \\       ";
+            line3 = " _//__||_\\ \\___   ";
             line4 = " )  _          )  ";
             line5 = " '-(_)------(_)-' ";
 
