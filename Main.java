@@ -8,25 +8,30 @@ int enemyCh = -1;
 
 
 // Datos personaje jugador
-String name = "";
+    String name = "";
 
-String line1 = "";
-String line2 = "";
-String line3 = "";
-String line4 = "";
-String line5 = "";
+    String line1 = "";
+    String line2 = "";
+    String line3 = "";
+    String line4 = "";
+    String line5 = "";
 
-// Ataques
-int common1 = 0;
-int common2 = 0;
-int specialDamage = 0;
+    // Ataques
+    int common1 = 0;
+    int common2 = 0;
+    int specialDamage = 0;
 
-// Estadisticas
-int defense = 0;
-int attack = 0;
-int speed = 0;
-int health = 0;
-int energy = 0;
+    // Estadisticas
+    int defense = 0;
+    int attack = 0;
+    int speed = 0;
+    int health = 0;
+    int energy = 0;
+
+// Parametros de ataque
+String attackName = "";
+int damage;
+int consumedEnergy;
 
 
 
@@ -151,7 +156,7 @@ public void mainMenu() {
     sleep(10000000000L);
 }
 
-public int personajes(int indice){
+public int personajes(int indice) {
     switch (indice) {
         case 0: // Hace como un lenght
             return 3;
@@ -167,10 +172,11 @@ public int personajes(int indice){
             common2 = 2;
             specialDamage = 1;
 
-            defense = 90;
-            attack = 70;
-            speed = 20;
-            health = 150;
+            defense = 95;
+            attack = 80;
+            speed = 25;
+            health = 130;
+            energy = 50;
             break;
 
         case 2:
@@ -185,10 +191,11 @@ public int personajes(int indice){
             common2 = 4;
             specialDamage = 2;
 
-            defense = 40;
-            attack = 65;
-            speed = 110;
-            health = 70;
+            defense = 35;
+            attack = 85;
+            speed = 100;
+            health = 90;
+            energy = 120;
             break;
 
         case 3:
@@ -204,10 +211,25 @@ public int personajes(int indice){
             specialDamage = 3;
 
             defense = 60;
-            attack = 80;
-            speed = 100;
-            health = 125;
-            break;
+            attack = 70;
+            speed = 75;
+            health = 105;
+            energy = 150;
     }
     return 0;
+}
+public int ataques(int indice){
+        switch (indice) {
+            case 1:
+                attackName = "Punch";
+                damage = 25;
+                break;
+
+            case 2:
+                attackName = "Dash";
+                damage = 20;
+                break;
+
+        }
+        return 0;
 }
