@@ -6,12 +6,12 @@ import java.util.Random;
 
 // Datos de partida
 int playerCh = -1;
-int playerHealth = -1;
-int playerEnergy = -1;
+    int playerHealth = -1;
+    int playerEnergy = -1;
 
 int enemyCh = -1;
-int enemyHealth = -1;
-int enemyEnergy = -1;
+    int enemyHealth = -1;
+    int enemyEnergy = -1;
 
 
 // Datos personaje
@@ -35,7 +35,8 @@ int enemyEnergy = -1;
     int health = 0;
     int energy = 0;
 
-// Parametros de ataque
+
+// Datos de ataque
 String attackName = "";
 int damage;
 int consumedEnergy;
