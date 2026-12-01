@@ -130,24 +130,65 @@ public void enemyCharacter() {
 }
 
 public void preBattle(){
+    personajes(playerCh); playerHealth = health; playerEnergy = (energy / 3) * 2;
+    personajes(enemyCh); enemyHealth = health; enemyEnergy = (energy / 3) * 2;
+
     System.out.println();
     personajes(playerCh); System.out.print(line1); System.out.print("     ╔╗  ╔╗╔═══╗     "); personajes(enemyCh); System.out.println(line1);
     personajes(playerCh); System.out.print(line2); System.out.print("     ║╚╗╔╝║║╔═╗║     "); personajes(enemyCh); System.out.println(line2);
     personajes(playerCh); System.out.print(line3); System.out.print("     ╚╗║║╔╝║╚══╗     "); personajes(enemyCh); System.out.println(line3);
     personajes(playerCh); System.out.print(line4); System.out.print("      ║╚╝║ ╚══╗║     "); personajes(enemyCh); System.out.println(line4);
     personajes(playerCh); System.out.print(line5); System.out.print("      ╚╗╔╝ ║╚═╝║     "); personajes(enemyCh); System.out.println(line5);
-    sleep(15000000000L);
+    sleep(20000000000L);
 }
 
 public void combate(){
+    clean();
+    System.out.println("========================================"); System.out.println();
+    personajes(enemyCh);
+
+    System.out.println("RIVAL: " + name);
+    lifeBars(enemyHealth); System.out.print(" "); System.out.println(enemyHealth + " / " + health);
+    
+    System.out.println(line1);
+    System.out.println(line2);
+    System.out.println(line3);
+    System.out.println(line4);
+    System.out.println(line5);
+
+    System.out.println("----------------------------------------");
+    personajes(playerCh);
+
+    System.out.println("TÚ: " + name);
+    lifeBars(playerHealth); System.out.print(" "); System.out.println(playerHealth + " / " + health);
+
+    System.out.println(line1);
+    System.out.println(line2);
+    System.out.println(line3);
+    System.out.println(line4);
+    System.out.println(line5);
+
     System.out.println("========================================");
-    System.out.println();
-    personajes(enemyCh); System.out.println("Rival: " + name);
-    System.out.println(enemyHealth + " / " + health);
 
+    System.out.print("1. Atacar  "); System.out.print("2. Opcion  ");
+    System.out.print("---------  "); System.out.print("---------  "); 
 }
+public void lifeBars(int actualHeath){
+    actualHeath -= 30;
+    int parts = health / 10;
+    int i = 0;
 
-
+    System.out.print("[");
+    while (i < actualHeath){
+        i += parts;
+        System.out.print("■");
+    }
+    while (i < health){
+        i += parts;
+        System.out.print("-");
+    }
+    System.out.print("]");
+}
 
 // ============================
 // ===        DATOS         === 
