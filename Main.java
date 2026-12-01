@@ -86,7 +86,14 @@ public void clean(){
     }
 }
 
+public void ataque(int id, int tipo) {
+    ataques(id);
+   if (tipo == 1) { // player to enemy
 
+   }
+
+
+        }
 
 // ============================
 // ===  FUNCIONES DE MENU   === 
@@ -238,6 +245,12 @@ public int ataques(int indice){
                 damage = 20;
                 break;
 
+            case 3:
+                attackName = "kick";
+                damage = 15;
+                break;
+
         }
         return 0;
 }
+
