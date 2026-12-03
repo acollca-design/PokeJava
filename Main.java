@@ -277,6 +277,7 @@ public void combate(){
             combateMenuAtaque(); // Mostrar menú de ataques
             int opcionAtaque = scanNum(3, 1);
             ataque(opcionAtaque, 1);
+combate();
             break;
         
     }
