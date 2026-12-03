@@ -263,12 +263,12 @@ public void combate(){
 
     System.out.println("========================================");
 
-    System.out.print("1. Atacar  "); System.out.print(" | "); System.out.print("2. Opcion  ");
+    System.out.print("1. Atacar  "); System.out.print(" | "); System.out.print("2. Objeto  "); System.out.print(" | "); System.out.print("3. No hacer nada  ");
     System.out.println();
-    System.out.print("----------  "); System.out.print("   "); System.out.print("----------  ");
+    System.out.print("----------  "); System.out.print("   "); System.out.print("----------  "); System.out.print("   "); System.out.print("------------  ");
 
     Scanner scan = new Scanner(System.in);
-    System.out.print("--> "); int opcion = scanNum(1,0);
+    System.out.print("--> "); int opcion = scanNum(3,0);
     switch (opcion) {
         case 0:
             combate();
@@ -277,9 +277,16 @@ public void combate(){
             combateMenuAtaque(); // Mostrar menú de ataques
             int opcionAtaque = scanNum(3, 1);
             ataque(opcionAtaque, 1);
-combate();
+            combate();
             break;
-        
+        case 2:
+            combateMenuObjetos(); // Mostrar menú de objetos
+            int opcionObjeto = scanNum(3, 1);
+            objetos(opcionObjeto, true);
+            break;
+        case 3:
+            
+            break;
     }
 }
 public void lifeBars(int actualHeath){
@@ -306,6 +313,17 @@ public void combateMenuAtaque() {
     System.out.println("2. " + attackName + " | Daño: " + damage + " | Energía: -" + consumedEnergy);
     // ataques(special); Special attack is not defined on the ataques main list
     System.out.println("3. " + name + " thing" + " | Daño: " + damage + " | Energía: -" + consumedEnergy);
+    
+}
+
+public void combateMenuObjetos() {
+    objetos(1, false);
+    System.out.println("1. " + objectName);
+    System.out.println(objectDesc);
+
+    objetos(2, false);
+    System.out.println("2. " + objectName);
+    System.out.println(objectDesc);
     
 }
 
@@ -411,30 +429,52 @@ public int ataques(int indice){
         return 0;
 }
 
-public int objetos(int indice, boolean usar){
+public boolean objetos(int indice, boolean usar){
         switch (indice) {
             case 1:
-                objectName = "Pocion mini";
-                objectDesc = "Cura 10 puntos de vida, 50% de que no haga nada";
+                objectName = "Pocion Mini";
+                objectDesc = "Cura 10 puntos de vida, 50% de que funcione";
                 if (usar){
                     Random random = new Random();
-                    int suerte = random.nextInt(1, 2);
-                    if (suerte == 1){
-                        
+                    int suerte = random.nextInt(1, 4);
+                    if (suerte == 2 || suerte == 4){
+                        playerHealth += 10;
+                        System.out.println("Has recuperado 10 de vida!");
+
+                        personajes(playerCh);
+                        if (playerHealth > health); {
+                            playerHealth = health;
+                        }
+                        return true;
+                    } else {
+                        System.out.println("Skill issue");
+                        return false;
                     }
                 }
                 break;
 
             case 2:
-                attackName = "Dash";
-                damage = 20;
-                break;
+                objectName = "Pocion Max";
+                objectDesc = "Cura 30 puntos de vida, 20% de que funcione";
+                if (usar){
+                    Random random = new Random();
+                    int suerte = random.nextInt(1, 4);
+                    if (suerte == 2 || suerte == 4){
+                        playerHealth += 30;
+                        System.out.println("Has recuperado 30 de vida!");
 
-            case 3:
-                attackName = "Kick";
-                damage = 15;
+                        personajes(playerCh);
+                        if (playerHealth > health); {
+                            playerHealth = health;
+                        }
+                        return true;
+                    } else {
+                        System.out.println("Skill issue");
+                        return false;
+                    }
+                }
                 break;
 
         }
-        return 0;
+        return false;
 }
