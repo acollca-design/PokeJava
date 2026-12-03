@@ -225,7 +225,7 @@ public int personajes(int indice) {
             line5 = "   '-------'     ";
 
             common1 = 1;
-            common2 = 2;
+            common2 = 3;
             specialDamage = 1;
 
             defense = 95;
@@ -243,8 +243,8 @@ public int personajes(int indice) {
             line4 = "   )         (    ";
             line5 = "  (           )   ";
 
-            common1 = 3;
-            common2 = 4;
+            common1 = 2;
+            common2 = 3;
             specialDamage = 2;
 
             defense = 35;
@@ -262,8 +262,8 @@ public int personajes(int indice) {
             line4 = " )  _          )  ";
             line5 = " '-(_)------(_)-' ";
 
-            common1 = 5;
-            common2 = 6;
+            common1 = 2;
+            common2 = 3;
             specialDamage = 3;
 
             defense = 60;
@@ -287,7 +287,7 @@ public int ataques(int indice){
                 break;
 
             case 3:
-                attackName = "kick";
+                attackName = "Kick";
                 damage = 15;
                 break;
 
