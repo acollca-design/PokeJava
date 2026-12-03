@@ -91,7 +91,8 @@ public void clean(){
 }
 
 public void ataque(int id, int tipo) {
-  Random rand = new Random();
+    Random rand = new Random();
+
     int idAtacante;
     int idDefensor;
     if (tipo == 1) {
@@ -143,41 +144,41 @@ public void ataque(int id, int tipo) {
         }
         if (enemyEnergy < 0) {
             enemyEnergy = 0;
-            System.out.print(nombreAtacante + " usa " + attackName + "... ");
+        }
+    }
 
-            int tiradaPrecision = rand.nextInt(1, 101);
-            if (tiradaPrecision > precision) {
-                System.out.println("¡Falló!");
-                return;
-            }
+    System.out.print(nombreAtacante + " usa " + attackName + "... ");
 
-            double danoCalculado = damage + (atkAtacante * 0.3) - ((defDefensor * modDefensa) * 0.25);
+    int tiradaPrecision = rand.nextInt(1, 101);
+    if (tiradaPrecision > precision) {
+        System.out.println("¡Falló!");
+        return;
+    }
 
-            int tiradaCritico = rand.nextInt(1, 101);
-            if (tiradaCritico <= 10) {
-                danoCalculado = danoCalculado * 1.5;
-                System.out.print("¡GOLPE CRÍTICO! ");
-            }
+    double danoCalculado = damage + (atkAtacante * 0.3) - ((defDefensor * modDefensa) * 0.25);
 
-            int danoFinal = (int) Math.round(danoCalculado);
-            if (danoFinal < 5) {
-                danoFinal = 5;
-            }
+    int tiradaCritico = rand.nextInt(1, 101);
+    if (tiradaCritico <= 10) {
+        danoCalculado = danoCalculado * 1.5;
+        System.out.print("¡GOLPE CRÍTICO! ");
+    }
 
-            System.out.println("Inflige " + danoFinal + " de daño a " + nombreDefensor + ".");
+    int danoFinal = (int) Math.round(danoCalculado);
+    if (danoFinal < 5) {
+        danoFinal = 5;
+    }
 
-            if (tipo == 1) {
-                enemyHealth = enemyHealth - danoFinal;
-                if (enemyHealth < 0) {
-                    enemyHealth = 0;
-                }
-            } else {
-                playerHealth = playerHealth - danoFinal;
-                if (playerHealth < 0) {
-                    playerHealth = 0;
+    System.out.println("Inflige " + danoFinal + " de daño a " + nombreDefensor + ".");
 
-                }
-            }
+    if (tipo == 1) {
+        enemyHealth = enemyHealth - danoFinal;
+        if (enemyHealth < 0) {
+            enemyHealth = 0;
+        }
+    } else {
+        playerHealth = playerHealth - danoFinal;
+        if (playerHealth < 0) {
+            playerHealth = 0;
         }
     }
 }
