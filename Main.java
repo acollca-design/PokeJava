@@ -232,7 +232,7 @@ public void preBattle(){
     personajes(playerCh); System.out.print(line3); System.out.print("     ╚╗║║╔╝║╚══╗     "); personajes(enemyCh); System.out.println(line3);
     personajes(playerCh); System.out.print(line4); System.out.print("      ║╚╝║ ╚══╗║     "); personajes(enemyCh); System.out.println(line4);
     personajes(playerCh); System.out.print(line5); System.out.print("      ╚╗╔╝ ║╚═╝║     "); personajes(enemyCh); System.out.println(line5);
-    sleep(20000000000L);
+    sleep(10000000000L);
 }
 
 public void combate(){
