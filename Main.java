@@ -284,6 +284,7 @@ public void combate(){
             combateMenuObjetos(); // Mostrar menú de objetos
             int opcionObjeto = scanNum(3, 1);
             objetos(opcionObjeto, true);
+            combate();
             break;
         case 3:
             
