@@ -332,9 +332,9 @@ public int objetos(int indice, boolean usar){
                 objectDesc = "Cura 10 puntos de vida, 50% de que no haga nada";
                 if (usar){
                     Random random = new Random();
-                    int suerte = random.nextInt(1, 4);
+                    int suerte = random.nextInt(1, 2);
                     if (suerte == 1){
-
+                        
                     }
                 }
                 break;
