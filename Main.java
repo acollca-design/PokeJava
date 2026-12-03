@@ -183,6 +183,34 @@ public void ataque(int id, int tipo) {
     }
 }
 
+public void enemyAI() {
+
+    int health = enemyHealth;
+    int energy = enemyEnergy;
+    int character = enemyCh;
+
+    personajes(enemyCh);
+
+    Random random = new Random();
+    ataque(1, 2);
+
+/*     // 1. Vida a la mitad
+    if (enemyHealth < (health / 2)) {
+        int randomL = random.nextInt(1, 3);
+
+        if (randomL == 1 || randomL == 2){
+            // atacar
+            int randomLL = random.nextInt(1, ataques(0));
+            ataque(randomLL, 2);
+
+        } else {
+            //objeto
+        }
+    } */
+}
+
+
+
 // ============================
 // ===  FUNCIONES DE MENU   === 
 // (son más largas y procesan lógica)
@@ -271,26 +299,28 @@ public void combate(){
 
     Scanner scan = new Scanner(System.in);
     System.out.print("--> "); int opcion = scanNum(3,0);
-    switch (opcion) {
+    switch (opcion) { // Acciones del usuario
         case 0:
-            combate();
             break;
         case 1:
             combateMenuAtaque(); // Mostrar menú de ataques
-            int opcionAtaque = scanNum(3, 1);
+            int opcionAtaque = scanNum(ataques(0), 1);
             ataque(opcionAtaque, 1);
-            combate();
             break;
         case 2:
             combateMenuObjetos(); // Mostrar menú de objetos
-            int opcionObjeto = scanNum(3, 1);
+            int opcionObjeto = scanNum(objetos(0, false), 1);
             objetos(opcionObjeto, true);
-            combate();
+
             break;
         case 3:
             
             break;
     }
+
+    enemyAI();
+    combate();
+    
 }
 public void lifeBars(int actualHeath){
     int parts = health / 10;
@@ -410,6 +440,8 @@ public int personajes(int indice) {
 
 public int ataques(int indice){
         switch (indice) {
+            case 0:
+                return 3;
             case 1:
                 attackName = "Punch";
                 damage = 25;
@@ -432,8 +464,10 @@ public int ataques(int indice){
         return 0;
 }
 
-public boolean objetos(int indice, boolean usar){
+public int objetos(int indice, boolean usar){
         switch (indice) {
+            case 0:
+                return 3;
             case 1:
                 objectName = "Pocion Mini";
                 objectDesc = "Cura 10 puntos de vida, 50% de que funcione";
@@ -448,10 +482,10 @@ public boolean objetos(int indice, boolean usar){
                         if (playerHealth > health); {
                             playerHealth = health;
                         }
-                        return true;
+                        return 1;
                     } else {
                         System.out.println("Skill issue");
-                        return false;
+                        return 0;
                     }
                 }
                 break;
@@ -470,14 +504,14 @@ public boolean objetos(int indice, boolean usar){
                         if (playerHealth > health); {
                             playerHealth = health;
                         }
-                        return true;
+                        return 1;
                     } else {
                         System.out.println("Skill issue");
-                        return false;
+                        return 0;
                     }
                 }
                 break;
 
         }
-        return false;
+        return 0;
 }
