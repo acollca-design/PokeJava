@@ -42,6 +42,10 @@ int damage;
 int consumedEnergy;
 
 
+// Datos de objetos
+String objectName = "";
+String objectDesc = "";
+
 
 
 void main(String[] args) {
@@ -72,11 +76,11 @@ public void sleep(long total) {
 public int scanNum(int max, int min) {
     Scanner scan = new Scanner(System.in);
     int input = scan.nextInt();
-    while (input < 1 || input > 3) {
+    while (input < min || input > max) {
         System.out.print("Esa opción no existe. Elige 1, 2 o 3: ");
         input = scan.nextInt();
     }
-    scan.close();
+    //scan.close();
     return input;
 }
 
@@ -121,7 +125,7 @@ public void inicioJuego() {
         System.out.println(line5);
     }
 
-    playerCh = scanNum(1,personajes(0));
+    playerCh = scanNum(personajes(0),1);
     personajes(playerCh);
     clean();
     System.out.println("--> Has escogido a " + name);
@@ -177,11 +181,25 @@ public void combate(){
 
     System.out.println("========================================");
 
-    System.out.print("1. Atacar  "); System.out.print("2. Opcion  ");
-    System.out.print("---------  "); System.out.print("---------  "); 
+    System.out.print("1. Atacar  "); System.out.print(" | "); System.out.print("2. Opcion  ");
+    System.out.println();
+    System.out.print("----------  "); System.out.print("   "); System.out.print("----------  ");
+
+    Scanner scan = new Scanner(System.in);
+    System.out.print("--> "); int opcion = scanNum(1,0);
+    switch (opcion) {
+        case 0:
+            combate();
+            break;
+        case 1:
+            combateMenuAtaque(); // Mostrar menú de ataques
+            int opcionAtaque = scanNum(3, 1);
+            ataque(opcionAtaque, 1);
+            break;
+        
+    }
 }
 public void lifeBars(int actualHeath){
-    actualHeath -= 30;
     int parts = health / 10;
     int i = 0;
 
@@ -195,6 +213,17 @@ public void lifeBars(int actualHeath){
         System.out.print("-");
     }
     System.out.print("]");
+}
+
+public void combateMenuAtaque() {
+    personajes(playerCh);
+    ataques(common1);
+    System.out.println("1. " + attackName + " | Daño: " + damage + " | Energía: " + consumedEnergy);
+    ataques(common2);
+    System.out.println("2. " + attackName + " | Daño: " + damage + " | Energía: " + consumedEnergy);
+    // ataques(special); Special attack is not defined on the ataques main list
+    System.out.println("3. " + name + " thing" + " | Daño: " + damage + " | Energía: " + consumedEnergy);
+    
 }
 
 // ============================
@@ -274,6 +303,7 @@ public int personajes(int indice) {
     }
     return 0;
 }
+
 public int ataques(int indice){
         switch (indice) {
             case 1:
@@ -295,3 +325,30 @@ public int ataques(int indice){
         return 0;
 }
 
+public int objetos(int indice, boolean usar){
+        switch (indice) {
+            case 1:
+                objectName = "Pocion mini";
+                objectDesc = "Cura 10 puntos de vida, 50% de que no haga nada";
+                if (usar){
+                    Random random = new Random();
+                    int suerte = random.nextInt(1, 4);
+                    if (suerte == 1){
+
+                    }
+                }
+                break;
+
+            case 2:
+                attackName = "Dash";
+                damage = 20;
+                break;
+
+            case 3:
+                attackName = "Kick";
+                damage = 15;
+                break;
+
+        }
+        return 0;
+}
