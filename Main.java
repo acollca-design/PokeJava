@@ -91,13 +91,95 @@ public void clean(){
 }
 
 public void ataque(int id, int tipo) {
-    ataques(id);
-   if (tipo == 1) { // player to enemy
+  Random rand = new Random();
+    int idAtacante;
+    int idDefensor;
+    if (tipo == 1) {
+        idAtacante = playerCh;
+        idDefensor = enemyCh;
+    } else {
+        idAtacante = enemyCh;
+        idDefensor = playerCh;
+    }
+    personajes(idAtacante);
+    String nombreAtacante = name;
+    int atkAtacante = attack;
+    int maxEnergiaAtacante = energy;
+    int idEspecial = specialDamage;
 
-   }
+    personajes(idDefensor);
+    String nombreDefensor = name;
+    int defDefensor = defense;
 
+    int precision = 100;
+    double modDefensa = 1.0;
 
+    if (id == 1) {
+        ataques(1);
+        precision = 95;
+        consumedEnergy = -30;
+
+    } else if (id == 2) {
+        ataques(2);
+        precision = 100;
+        consumedEnergy = -20;
+    } else if (id == 3) {
+        ataques(3);
+        precision = 60;
+        consumedEnergy = -15;
+    }
+    if (tipo == 1) {
+        playerEnergy = playerEnergy - consumedEnergy;
+        if (playerEnergy > maxEnergiaAtacante) {
+            playerEnergy = maxEnergiaAtacante;
         }
+        if (playerEnergy < 0) {
+            playerEnergy = 0;
+        }
+    } else {
+        enemyEnergy = enemyEnergy - consumedEnergy;
+        if (enemyEnergy > maxEnergiaAtacante) {
+            enemyEnergy = maxEnergiaAtacante;
+        }
+        if (enemyEnergy < 0) {
+            enemyEnergy = 0;
+            System.out.print(nombreAtacante + " usa " + attackName + "... ");
+
+            int tiradaPrecision = rand.nextInt(1, 101);
+            if (tiradaPrecision > precision) {
+                System.out.println("¡Falló!");
+                return;
+            }
+
+            double danoCalculado = damage + (atkAtacante * 0.3) - ((defDefensor * modDefensa) * 0.25);
+
+            int tiradaCritico = rand.nextInt(1, 101);
+            if (tiradaCritico <= 10) {
+                danoCalculado = danoCalculado * 1.5;
+                System.out.print("¡GOLPE CRÍTICO! ");
+            }
+
+            int danoFinal = (int) Math.round(danoCalculado);
+            if (danoFinal < 5) {
+                danoFinal = 5;
+            }
+
+            System.out.println("Inflige " + danoFinal + " de daño a " + nombreDefensor + ".");
+
+            if (tipo == 1) {
+                enemyHealth = enemyHealth - danoFinal;
+                if (enemyHealth < 0) {
+                    enemyHealth = 0;
+                }
+            } else {
+                playerHealth = playerHealth - danoFinal;
+                if (playerHealth < 0) {
+                    playerHealth = 0;
+                }
+            }
+        }
+    }
+}
 
 // ============================
 // ===  FUNCIONES DE MENU   === 
