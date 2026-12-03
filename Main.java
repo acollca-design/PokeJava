@@ -392,16 +392,19 @@ public int ataques(int indice){
             case 1:
                 attackName = "Punch";
                 damage = 25;
+                consumedEnergy = 20;
                 break;
 
             case 2:
                 attackName = "Dash";
                 damage = 20;
+                consumedEnergy = 25;
                 break;
 
             case 3:
                 attackName = "Kick";
                 damage = 15;
+                consumedEnergy = 15;
                 break;
 
         }
