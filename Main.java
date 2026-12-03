@@ -300,11 +300,11 @@ public void lifeBars(int actualHeath){
 public void combateMenuAtaque() {
     personajes(playerCh);
     ataques(common1);
-    System.out.println("1. " + attackName + " | Daño: " + damage + " | Energía: " + consumedEnergy);
+    System.out.println("1. " + attackName + " | Daño: " + damage + " | Energía: -" + consumedEnergy);
     ataques(common2);
-    System.out.println("2. " + attackName + " | Daño: " + damage + " | Energía: " + consumedEnergy);
+    System.out.println("2. " + attackName + " | Daño: " + damage + " | Energía: -" + consumedEnergy);
     // ataques(special); Special attack is not defined on the ataques main list
-    System.out.println("3. " + name + " thing" + " | Daño: " + damage + " | Energía: " + consumedEnergy);
+    System.out.println("3. " + name + " thing" + " | Daño: " + damage + " | Energía: -" + consumedEnergy);
     
 }
 
