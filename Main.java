@@ -175,6 +175,7 @@ public void ataque(int id, int tipo) {
                 playerHealth = playerHealth - danoFinal;
                 if (playerHealth < 0) {
                     playerHealth = 0;
+
                 }
             }
         }
