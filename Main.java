@@ -122,8 +122,7 @@ public void ataque(int id, int tipo) {
 
     } else if (id == 2) {
         ataques(2);
-        precision = 100;
-        consumedEnergy = -20;
+
     } else if (id == 3) {
         ataques(3);
         precision = 60;
