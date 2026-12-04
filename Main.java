@@ -267,11 +267,12 @@ public void preBattle(){
 
 public void combate(){
     clean();
-    System.out.println("========================================"); System.out.println();
+    System.out.println("========================================");
     personajes(enemyCh);
 
     System.out.println("RIVAL: " + name);
-    lifeBars(enemyHealth); System.out.print(" "); System.out.println(enemyHealth + " / " + health);
+    lifeBars(health, enemyHealth, "■"); System.out.print(" "); System.out.println(enemyHealth + " / " + health);
+    lifeBars(energy, enemyEnergy, "⚡︎"); System.out.print(" "); System.out.println(enemyEnergy + " / " + energy);
     
     System.out.println(line1);
     System.out.println(line2);
@@ -283,7 +284,8 @@ public void combate(){
     personajes(playerCh);
 
     System.out.println("TÚ: " + name);
-    lifeBars(playerHealth); System.out.print(" "); System.out.println(playerHealth + " / " + health);
+    lifeBars(health, playerHealth, "■"); System.out.print(" "); System.out.println(playerHealth + " / " + health);
+    lifeBars(energy, playerEnergy, "⚡︎"); System.out.print(" "); System.out.println(playerEnergy + " / " + energy);
 
     System.out.println(line1);
     System.out.println(line2);
@@ -322,16 +324,16 @@ public void combate(){
     combate();
     
 }
-public void lifeBars(int actualHeath){
-    int parts = health / 10;
+public void lifeBars(int baseHealth, int actualHeath, String icon){
+    int parts = baseHealth / 10;
     int i = 0;
 
     System.out.print("[");
     while (i < actualHeath){
         i += parts;
-        System.out.print("■");
+        System.out.print(icon);
     }
-    while (i < health){
+    while (i < baseHealth){
         i += parts;
         System.out.print("-");
     }
