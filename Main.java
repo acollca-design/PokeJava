@@ -402,7 +402,7 @@ public int personajes(int indice) {
 
         case 2:
             name = "Gatoso";
-            line1 = "    /\\_____/\\    ";
+            line1 = "    /\\_____/\\     ";
             line2 = "   /  o   o  \\    ";
             line3 = "  ( ==  ^  == )   ";
             line4 = "   )         (    ";
