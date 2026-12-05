@@ -276,37 +276,6 @@ public void preBattle(){
 public void combateChecks(){
     boolean end = false;
     do {
-        // Secutity checks / death - end conditions
-
-        // Muerte por energía
-        if (enemyEnergy == 0 && playerEnergy == 0){
-            System.out.println("Os dio un infarto");
-            System.exit(0);
-        }
-        else if (enemyEnergy == 0) {
-            System.out.println("Al enemigo le dio un infarto");
-            System.exit(0);
-        }
-        else if (playerEnergy == 0) {
-            System.out.println("Te dio un infarto");
-            System.exit(0);
-        }
-
-        // Muerte por vida
-        if (enemyHealth == 0 && playerHealth == 0){
-            System.out.println("Os dio un infarto");
-            System.exit(0);
-        }
-        else if (enemyHealth == 0) {
-            System.out.println("Al enemigo le dio un infarto");
-            System.exit(0);
-        }
-        else if (playerHealth == 0) {
-            System.out.println("Te dio un infarto");
-            System.exit(0);
-        }
-
-
         // Time to play
 
         // Player turn
@@ -339,6 +308,36 @@ public void combateChecks(){
 
         enemyEnergy += 20;
         playerEnergy += 20;
+
+
+        // Secutity checks / death - end conditions
+        // Muerte por energía
+        if (enemyEnergy <= 0 && playerEnergy <= 0){
+            System.out.println("Os dio un infarto");
+            end = true;
+        }
+        else if (enemyEnergy <= 0) {
+            System.out.println("Al enemigo le dio un infarto");
+            end = true;
+        }
+        else if (playerEnergy <= 0) {
+            System.out.println("Te dio un infarto");
+            end = true;
+        }
+
+        // Muerte por vida
+        if (enemyHealth <= 0 && playerHealth <= 0){
+            System.out.println("Os dio un infarto");
+            end = true;
+        }
+        else if (enemyHealth <= 0) {
+            System.out.println("Al enemigo le dio un infarto");
+            end = true;
+        }
+        else if (playerHealth <= 0) {
+            System.out.println("Te dio un infarto");
+            end = true;
+        }
 
     } while (!end);
 
