@@ -56,7 +56,7 @@ void main(String[] args) {
     preBattle(); // enseñar la intro del combate
     combateChecks(); // bucle principal de la partida
         // combate(), enemyAI()...
-    
+    endOfTheRoad();
 }
 
 
@@ -423,6 +423,12 @@ public void combateMenuObjetos() {
         System.out.println(i + ". " + objectName);
         System.out.println(objectDesc);
     }
+}
+
+public void endOfTheRoad(){
+    System.out.println();
+    System.out.println("=== THE END. ===");
+    System.out.println("It has been a good run"); // Actually not, i have to change this tomorrow so it checks the game stats
 }
 
 
