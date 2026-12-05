@@ -272,6 +272,7 @@ public void preBattle(){
     personajes(playerCh); System.out.print(line4); System.out.print("      ║╚╝║ ╚══╗║     "); personajes(enemyCh); System.out.println(line4);
     personajes(playerCh); System.out.print(line5); System.out.print("      ╚╗╔╝ ║╚═╝║     "); personajes(enemyCh); System.out.println(line5);
     sleep(10000000000L);
+    clean();
 }
 
 public void combateChecks(){
@@ -318,15 +319,17 @@ public void combateChecks(){
             case 1: // Ataque
                 combateMenuAtaque(); // Mostrar menú de ataques
                 int opcionAtaque = scanNum(ataques(0), 1);
+                clean();
                 ataque(opcionAtaque, 1);
                 break;
             case 2: // Objetos
                 combateMenuObjetos(); // Mostrar menú de objetos
                 int opcionObjeto = scanNum(objetos(0, false), 1);
+                clean();
                 objetos(opcionObjeto, true);
-
                 break;
             case 3: // NADA
+                clean();
                 System.out.println("Decides descansar un poco...");
                 playerEnergy += 10;
                 break;
@@ -345,7 +348,6 @@ public void combateChecks(){
 }
 
 public int combate(){
-    clean();
     System.out.println("========================================");
     personajes(enemyCh);
 
