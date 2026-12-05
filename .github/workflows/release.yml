@@ -25,7 +25,7 @@ jobs:
       - name: Compile Main.java and create JAR
         run: |
           mkdir -p dist
-          javac --release 23 --enable-preview -d dist Main.java
+          javac --release 25 --enable-preview -d dist Main.java
           jar cfe dist/Main.jar Main -C dist .
 
       - name: Publish Release
