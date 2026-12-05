@@ -53,8 +53,8 @@ void main(String[] args) {
     inicioJuego(); // solicitar personaje
     enemyCharacter(); // escoger el personaje rival
     preBattle(); // enseñar la intro del combate
-    combate();
-
+    combateChecks(); // bucle principal de la partida
+        // combate(), enemyAI()...
     
 }
 
@@ -89,6 +89,7 @@ public void clean(){
         System.out.println();
     }
 }
+
 
 public void ataque(int id, int tipo) {
     Random rand = new Random();
@@ -183,29 +184,48 @@ public void ataque(int id, int tipo) {
 }
 
 public void enemyAI() {
+    // https://i.redd.it/0qd13jgn1zb91.jpg
 
-    int health = enemyHealth;
+/*  int health = enemyHealth;
     int energy = enemyEnergy;
-    int character = enemyCh;
+    int character = enemyCh; */
 
     personajes(enemyCh);
 
     Random random = new Random();
     ataque(1, 2);
 
-/*     // 1. Vida a la mitad
-    if (enemyHealth < (health / 2)) {
-        int randomL = random.nextInt(1, 3);
-
-        if (randomL == 1 || randomL == 2){
-            // atacar
-            int randomLL = random.nextInt(1, ataques(0));
-            ataque(randomLL, 2);
-
+    // Tiene el jugador poca vida?
+    if (playerHealth <= 20){
+        ataque(2, 2);
+    } else {
+        // Tengo full energía?
+        if (enemyEnergy >= energy) {
+            ataque(3, 2);
         } else {
-            //objeto
+            // Estoy en peligro?
+            if (enemyHealth < health * 0.35) {
+                // Tengo bastante energía?
+                if (energy >= 20){
+                    int randomL = random.nextInt(1, 2);
+                    int ataqueId = (randomL == 1) ? common1 : common2;
+                    ataque(ataqueId, 2);
+                } else {
+                    // int randomL = random.nextInt(1, 2);
+                    // usar objeto
+                }
+            } else {
+                if (energy >= 20){
+                    int randomL = random.nextInt(1, 2);
+                    int ataqueId = (randomL == 1) ? common1 : common2;
+                    ataque(ataqueId, 2);
+                } else {
+                    // descansar / recuperar energía 
+                    // (no sé si no hacer nada o con objeto)
+                }
+            }
         }
-    } */
+    }
 }
 
 
@@ -264,7 +284,72 @@ public void preBattle(){
     sleep(10000000000L);
 }
 
-public void combate(){
+public void combateChecks(){
+    boolean end = false;
+    do {
+        // Secutity checks / death - end conditions
+
+        // Muerte por energía
+        if (enemyEnergy == 0 && playerEnergy == 0){
+            System.out.println("Os dio un infarto");
+            System.exit(0);
+        }
+        else if (enemyEnergy == 0) {
+            System.out.println("Al enemigo le dio un infarto");
+            System.exit(0);
+        }
+        else if (playerEnergy == 0) {
+            System.out.println("Te dio un infarto");
+            System.exit(0);
+        }
+
+        // Muerte por vida
+        if (enemyHealth == 0 && playerHealth == 0){
+            System.out.println("Os dio un infarto");
+            System.exit(0);
+        }
+        else if (enemyHealth == 0) {
+            System.out.println("Al enemigo le dio un infarto");
+            System.exit(0);
+        }
+        else if (playerHealth == 0) {
+            System.out.println("Te dio un infarto");
+            System.exit(0);
+        }
+
+
+        // Time to play
+
+        // Player turn
+        int player = combate();
+        switch (player) { // Acciones del usuario
+            case 0:
+                break;
+            case 1:
+                combateMenuAtaque(); // Mostrar menú de ataques
+                int opcionAtaque = scanNum(ataques(0), 1);
+                ataque(opcionAtaque, 1);
+                break;
+            case 2:
+                combateMenuObjetos(); // Mostrar menú de objetos
+                int opcionObjeto = scanNum(objetos(0, false), 1);
+                objetos(opcionObjeto, true);
+
+                break;
+            case 3:
+                
+                break;
+        }
+
+        // AI turn
+        enemyAI();
+
+    } while (!end);
+
+
+}
+
+public int combate(){
     clean();
     System.out.println("========================================");
     personajes(enemyCh);
@@ -298,30 +383,8 @@ public void combate(){
     System.out.println();
     System.out.print("----------  "); System.out.print("   "); System.out.print("----------  "); System.out.print("   "); System.out.print("------------  ");
 
-    Scanner scan = new Scanner(System.in);
     System.out.print("--> "); int opcion = scanNum(3,0);
-    switch (opcion) { // Acciones del usuario
-        case 0:
-            break;
-        case 1:
-            combateMenuAtaque(); // Mostrar menú de ataques
-            int opcionAtaque = scanNum(ataques(0), 1);
-            ataque(opcionAtaque, 1);
-            break;
-        case 2:
-            combateMenuObjetos(); // Mostrar menú de objetos
-            int opcionObjeto = scanNum(objetos(0, false), 1);
-            objetos(opcionObjeto, true);
-
-            break;
-        case 3:
-            
-            break;
-    }
-
-    enemyAI();
-    combate();
-    
+    return opcion;
 }
 public void lifeBars(int baseHealth, int actualHeath, String icon){
     int parts = baseHealth / 10;
