@@ -421,14 +421,11 @@ public void combateMenuAtaque() {
 }
 
 public void combateMenuObjetos() {
-    objetos(1, false);
-    System.out.println("1. " + objectName);
-    System.out.println(objectDesc);
-
-    objetos(2, false);
-    System.out.println("2. " + objectName);
-    System.out.println(objectDesc);
-    
+    for (int i = 1; i < objetos(0, false); i++){
+        objetos(i, false);
+        System.out.println(i + ". " + objectName);
+        System.out.println(objectDesc);
+    }
 }
 
 // ============================
