@@ -108,7 +108,7 @@ public void ataque(int id, int tipo) {
     String nombreAtacante = name;
     int atkAtacante = attack;
     int maxEnergiaAtacante = energy;
-    int idEspecial = specialDamage;
+    //int idEspecial = specialDamage;
 
     personajes(idDefensor);
     String nombreDefensor = name;
@@ -118,7 +118,7 @@ public void ataque(int id, int tipo) {
     double modDefensa = 1.0;
 
 
-    
+
     if (tipo == 1) {
         playerEnergy = playerEnergy - consumedEnergy;
         if (playerEnergy > maxEnergiaAtacante) {
