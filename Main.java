@@ -326,19 +326,20 @@ public void combateChecks(){
         switch (player) { // Acciones del usuario
             case 0:
                 break;
-            case 1:
+            case 1: // Ataque
                 combateMenuAtaque(); // Mostrar menú de ataques
                 int opcionAtaque = scanNum(ataques(0), 1);
                 ataque(opcionAtaque, 1);
                 break;
-            case 2:
+            case 2: // Objetos
                 combateMenuObjetos(); // Mostrar menú de objetos
                 int opcionObjeto = scanNum(objetos(0, false), 1);
                 objetos(opcionObjeto, true);
 
                 break;
-            case 3:
-                
+            case 3: // NADA
+                System.out.println("Decides descansar un poco...");
+                playerEnergy += 10;
                 break;
         }
 
