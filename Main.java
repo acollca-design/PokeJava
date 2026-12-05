@@ -353,6 +353,7 @@ public int combate(){
     lifeBars(health, enemyHealth, "■"); System.out.print(" "); System.out.println(enemyHealth + " / " + health);
     lifeBars(energy, enemyEnergy, "*"); System.out.print(" "); System.out.println(enemyEnergy + " / " + energy);
     
+    if (enemyHealth < 20 || enemyEnergy < 20) {deform();}
     System.out.println(line1);
     System.out.println(line2);
     System.out.println(line3);
@@ -366,6 +367,7 @@ public int combate(){
     lifeBars(health, playerHealth, "■"); System.out.print(" "); System.out.println(playerHealth + " / " + health);
     lifeBars(energy, playerEnergy, "*"); System.out.print(" "); System.out.println(playerEnergy + " / " + energy);
 
+    if (playerHealth < 20 || playerEnergy < 20) {deform();}
     System.out.println(line1);
     System.out.println(line2);
     System.out.println(line3);
@@ -396,6 +398,13 @@ public void lifeBars(int baseHealth, int actualHeath, String icon){
         System.out.print("-");
     }
     System.out.print("]");
+}
+public void deform(){
+    line1 = "  " + line1;
+    line2 = "" + line2;
+    line3 = " " + line3;
+    line4 = "" + line4;
+    line5 = " " + line5;
 }
 
 public void combateMenuAtaque() {
