@@ -123,8 +123,7 @@ public void ataque(int id, int tipo) {
 
     } else if (id == 2) {
         ataques(2);
-        precision = 100;
-        consumedEnergy = -20;
+
     } else if (id == 3) {
         ataques(3);
         precision = 60;
@@ -375,7 +374,7 @@ public int combate(){
 
     System.out.println("TÚ: " + name);
     lifeBars(health, playerHealth, "■"); System.out.print(" "); System.out.println(playerHealth + " / " + health);
-    lifeBars(energy, playerEnergy, "⚡︎"); System.out.print(" "); System.out.println(playerEnergy + " / " + energy);
+    lifeBars(energy, playerEnergy, "*"); System.out.print(" "); System.out.println(playerEnergy + " / " + energy);
 
     System.out.println(line1);
     System.out.println(line2);
