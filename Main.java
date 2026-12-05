@@ -374,7 +374,7 @@ public int combate(){
 
     System.out.println("TÚ: " + name);
     lifeBars(health, playerHealth, "■"); System.out.print(" "); System.out.println(playerHealth + " / " + health);
-    lifeBars(energy, playerEnergy, "⚡︎"); System.out.print(" "); System.out.println(playerEnergy + " / " + energy);
+    lifeBars(energy, playerEnergy, "*"); System.out.print(" "); System.out.println(playerEnergy + " / " + energy);
 
     System.out.println(line1);
     System.out.println(line2);
