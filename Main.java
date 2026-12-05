@@ -427,6 +427,8 @@ public void combateMenuObjetos() {
     }
 }
 
+
+
 // ============================
 // ===        DATOS         === 
 // (almacenan a los personajes, logos, ataques, etc. No tienen lógica)
