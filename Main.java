@@ -40,6 +40,7 @@ int enemyCh = -1;
 String attackName = "";
 int damage;
 int consumedEnergy;
+int precision;
 
 
 // Datos de objetos
@@ -116,19 +117,8 @@ public void ataque(int id, int tipo) {
     int precision = 100;
     double modDefensa = 1.0;
 
-    if (id == 1) {
-        ataques(1);
-        precision = 95;
-        consumedEnergy = -30;
 
-    } else if (id == 2) {
-        ataques(2);
-
-    } else if (id == 3) {
-        ataques(3);
-        precision = 60;
-        consumedEnergy = -15;
-    }
+    
     if (tipo == 1) {
         playerEnergy = playerEnergy - consumedEnergy;
         if (playerEnergy > maxEnergiaAtacante) {
@@ -515,18 +505,21 @@ public int ataques(int indice){
                 attackName = "Punch";
                 damage = 25;
                 consumedEnergy = 20;
+                precision = 95;
                 break;
 
             case 2:
                 attackName = "Dash";
                 damage = 20;
                 consumedEnergy = 25;
+                precision = 50;
                 break;
 
             case 3:
                 attackName = "Kick";
                 damage = 15;
                 consumedEnergy = 15;
+                precision = 60;
                 break;
 
         }
