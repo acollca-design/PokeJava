@@ -390,6 +390,7 @@ public int combate(){
     System.out.print("----------  "); System.out.print("   "); System.out.print("----------  "); System.out.print("   "); System.out.print("------------  ");
 
     System.out.print("--> "); int opcion = scanNum(3,0);
+    System.out.println();
     return opcion;
 }
 public void lifeBars(int baseHealth, int actualHeath, String icon){
