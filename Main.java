@@ -297,7 +297,6 @@ public void combate(){
     System.out.println();
     System.out.print("----------  "); System.out.print("   "); System.out.print("----------  "); System.out.print("   "); System.out.print("------------  ");
 
-    Scanner scan = new Scanner(System.in);
     System.out.print("--> "); int opcion = scanNum(3,0);
     switch (opcion) { // Acciones del usuario
         case 0:
