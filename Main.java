@@ -54,8 +54,6 @@ void main(String[] args) {
     enemyCharacter(); // escoger el personaje rival
     preBattle(); // enseñar la intro del combate
     combate();
-
-    
 }
 
 
