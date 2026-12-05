@@ -88,6 +88,7 @@ public void clean(){
     }
 }
 
+
 public void ataque(int id, int tipo) {
     Random rand = new Random();
 
