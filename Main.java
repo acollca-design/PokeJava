@@ -346,8 +346,8 @@ public void combateChecks(){
         enemyAI();
 
 
-        enemyEnergy += 10;
-        playerEnergy += 10;
+        enemyEnergy += 20;
+        playerEnergy += 20;
 
     } while (!end);
 
