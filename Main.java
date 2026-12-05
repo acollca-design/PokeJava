@@ -183,7 +183,6 @@ public void enemyAI() {
     personajes(enemyCh);
 
     Random random = new Random();
-    ataque(1, 2);
 
     // Tiene el jugador poca vida?
     if (playerHealth <= 20){
