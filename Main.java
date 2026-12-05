@@ -114,7 +114,6 @@ public void ataque(int id, int tipo) {
     String nombreDefensor = name;
     int defDefensor = defense;
 
-    int precision = 100;
     double modDefensa = 1.0;
 
 
