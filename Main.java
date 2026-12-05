@@ -192,19 +192,37 @@ public void enemyAI() {
     Random random = new Random();
     ataque(1, 2);
 
-/*     // 1. Vida a la mitad
-    if (enemyHealth < (health / 2)) {
-        int randomL = random.nextInt(1, 3);
-
-        if (randomL == 1 || randomL == 2){
-            // atacar
-            int randomLL = random.nextInt(1, ataques(0));
-            ataque(randomLL, 2);
-
+    // Tiene el jugador poca vida?
+    if (playerHealth <= 20){
+        ataque(2, 2);
+    } else {
+        // Tengo full energía?
+        if (enemyEnergy >= energy) {
+            ataque(3, 2);
         } else {
-            //objeto
+            // Estoy en peligro?
+            if (enemyHealth < health * 0.35) {
+                // Tengo bastante energía?
+                if (energy >= 20){
+                    int randomL = random.nextInt(1, 2);
+                    int ataqueId = (randomL == 1) ? common1 : common2;
+                    ataque(ataqueId, 2);
+                } else {
+                    // int randomL = random.nextInt(1, 2);
+                    // usar objeto
+                }
+            } else {
+                if (energy >= 20){
+                    int randomL = random.nextInt(1, 2);
+                    int ataqueId = (randomL == 1) ? common1 : common2;
+                    ataque(ataqueId, 2);
+                } else {
+                    // descansar / recuperar energía 
+                    // (no sé si no hacer nada o con objeto)
+                }
+            }
         }
-    } */
+    }
 }
 
 
