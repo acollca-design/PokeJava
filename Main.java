@@ -669,11 +669,11 @@ public int characterData(int indice) {
 
         case 4:
             chName = "Mago";
-            chLine1 = "      /\\_/\\       ";
-            chLine2 = "     / o o \\      ";
-            chLine3 = "    |   ^   |     ";
-            chLine4 = "    |  ===  |     ";
-            chLine5 = "     \\_____/      ";
+            chLine1 = "       /\\         ";
+            chLine2 = "      /  \\        ";
+            chLine3 = "     /____\\       ";
+            chLine4 = "    ( o  o )      ";
+            chLine5 = "    /| == |\\      ";
 
             chCommon1 = 4;
             chCommon2 = 6;
@@ -688,23 +688,23 @@ public int characterData(int indice) {
             break;
 
         case 5:
-            chName = "Tiburon";
-            chLine1 = "      /\\/\\/\\      ";
-            chLine2 = "     /  o  o  \\    ";
-            chLine3 = "    |   /\\    |    ";
-            chLine4 = "     \\  \\/  /      ";
-            chLine5 = "      \\____/       ";
+            chName = "Barquito de papel";
+            chLine1 = "        /\\        ";
+            chLine2 = "       /  \\       ";
+            chLine3 = "   ___/____\\___   ";
+            chLine4 = "   \\  (o o)    /   ";
+            chLine5 = "    \\___^____/    ";
 
             chCommon1 = 5;
-            chCommon2 = 1;
-            chSpecialDamage = 55;
-            chSpecialName = "Marea Devastadora";
+            chCommon2 = 3;
+            chSpecialDamage = 48;
+            chSpecialName = "Tsunami de Folio";
 
-            chDefense = 85;
-            chAttack = 95;
-            chSpeed = 40;
-            chHealth = 140;
-            chEnergy = 70;
+            chDefense = 25;
+            chAttack = 75;
+            chSpeed = 90;
+            chHealth = 70;
+            chEnergy = 140;
             break;
     }
     return 0;
@@ -744,10 +744,10 @@ public int attackData(int indice){
                 break;
 
             case 5:
-                attackName = "Mordisco";
-                attackDamage = 28;
-                attackConsumedEnergy = 22;
-                attackPrecision = 70;
+                attackName = "Tajo de Papel";
+                attackDamage = 24;
+                attackConsumedEnergy = 15;
+                attackPrecision = 90;
                 break;
 
             case 6:
