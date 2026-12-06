@@ -9,6 +9,7 @@ Scanner scan = new Scanner(System.in);
     boolean gameEnemyCritical = false;
     boolean gamePlayerCritical = false;
     boolean gamePlayerArchievement = false;
+    boolean gameInfiniteMode = false;
 
 // Datos de jugadores
 int playerCh = -1;
@@ -59,32 +60,63 @@ String objectName = "";
 void main(String[] args) {
     boolean loop = false;
     boolean tutorial = false;
+    int gamemode = 0;
 
     mainLogo();
     System.out.println("Wenas, sabes jugar? (S/N)  ");
-    tutorial = (scan.next().toLowerCase().equals("s")) ? false:true;
+    tutorial = (scan.next().toLowerCase().equals("n")) ? true:false;
     if (tutorial){
         showExplanation();
     } else {
-        System.out.println("Cool, then lets just start");
+        System.out.println("Guay entonces, empecemos directamente");
     }
-    sleep(100000000L);
+    sleep(50000000L);
     clean();
 
-    do {
-        mainLogo(); // logo juego
-        startGame(); // solicitar personaje
-        enemyCharacter(); // escoger el personaje rival
-        preBattle(); // enseñar la intro del combate
-        combatController(); // bucle principal de la partida
-            // combate(), enemyAI()...
-        sleep(1000000000L); endOfTheRoad();
-        
-        System.out.println();
-        System.out.println("Play again? S / N");
-        loop = (scan.next().toLowerCase().equals("s")) ? true:false;
-    
-    } while (loop);
+    mainLogo();
+    System.out.println("=== Modo de juego ===");
+    System.out.print("1 --> Clasico"); System.out.println(" | un combate");
+    System.out.print("2 --> Infinito"); System.out.println(" | combate hasta que no puedas más");
+    gamemode = scanNum(2, 1);
+    clean();
+
+    switch (gamemode) {
+        case 1:
+            do {
+                mainLogo(); // logo juego
+                startGame(); // solicitar personaje
+                enemyCharacter(); // escoger el personaje rival
+                preBattle(); // enseñar la intro del combate
+                combatController(); // bucle principal de la partida
+                    // combate(), enemyAI()...
+                sleep(1000000000L); endOfTheRoad();
+                
+                System.out.println();
+                System.out.println("Play again? S / N");
+                loop = (scan.next().toLowerCase().equals("s")) ? true:false;
+            } while (loop);
+            break;
+
+        case 2:
+            do {
+                gameInfiniteMode = true;
+                mainLogo(); // logo juego
+                sleep(1000000000L);
+                startGame(); // solicitar personaje
+                enemyCharacter(); // escoger el personaje rival
+                preBattle(); // enseñar la intro del combate
+                combatController(); // bucle principal de la partida
+                    // combate(), enemyAI()...
+                sleep(1000000000L); endOfTheRoad();
+                
+                System.out.println();
+                System.out.println("Play again? S / N");
+                loop = (scan.next().toLowerCase().equals("s")) ? true:false;
+            } while (loop);
+            break;
+    }    
+
+
 
 
     scan.close();
@@ -596,6 +628,7 @@ public void mainLogo() {
     System.out.println("██╔═══╝ ██║   ██║██╔═██╗ ██╔══╝  ██   ██║██╔══██║╚██╗ ██╔╝██╔══██║");
     System.out.println("██║     ╚██████╔╝██║  ██╗███████╗╚█████╔╝██║  ██║ ╚████╔╝ ██║  ██║");
     System.out.println("╚═╝      ╚═════╝ ╚═╝  ╚═╝╚══════╝ ╚════╝ ╚═╝  ╚═╝  ╚═══╝  ╚═╝  ╚═╝");
+    if (gameInfiniteMode) {System.out.println("========  I n f i n i t e    M o d e  =========");}
     if (gamePlayerArchievement) {System.out.print(" "); for(int i = 0; i < 21; i++){System.out.print("\u2605" + "  ");} System.out.println();}
     System.out.println();
     sleep(10000000000L);
