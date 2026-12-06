@@ -432,22 +432,22 @@ public void combatController(){
             gamePlayerArchievement = true;
         }
         else if (playerEnergy <= 0) {
-            System.out.println("Te dio un infarto");
+            System.out.println("Te dio un infarto...");
             end = true;
         }
 
         // Muerte por vida
         if (enemyHealth <= 0 && playerHealth <= 0){
-            System.out.println("Os dio un infarto");
+            System.out.println("Muerte subita");
             end = true;
         }
         else if (enemyHealth <= 0) {
-            System.out.println("Al enemigo le dio un infarto");
+            System.out.println("El enemigo no aguantó eso");
             end = true;
             gamePlayerArchievement = true;
         }
         else if (playerHealth <= 0) {
-            System.out.println("Te dio un infarto");
+            System.out.println("No aguantaste ese golpe...");
             end = true;
         }
 
