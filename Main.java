@@ -63,26 +63,28 @@ void main(String[] args) {
     int gamemode = 0;
 
     mainLogo();
-    System.out.println("Wenas, sabes jugar? (S/N)  ");
+    System.out.println("Hola, sabes jugar? (S/N)  ");
     tutorial = (scan.next().toLowerCase().equals("n")) ? true:false;
     if (tutorial){
         showExplanation();
+        clean();
     } else {
+        clean();
         System.out.println("Guay entonces, empecemos directamente");
     }
     sleep(50000000L);
-    clean();
+    
 
-    mainLogo();
-    System.out.println("=== Modo de juego ===");
-    System.out.print("1 --> Clasico"); System.out.println(" | un combate");
-    System.out.print("2 --> Infinito"); System.out.println(" | combate hasta que no puedas más");
-    gamemode = scanNum(2, 1);
-    clean();
+    do {
+        mainLogo();
+        System.out.println("=== Modo de juego ===");
+        System.out.print("1 --> Clasico"); System.out.println(" | un combate");
+        System.out.print("2 --> Infinito"); System.out.println(" | combate hasta que no puedas más");
+        gamemode = scanNum(2, 1);
+        clean();
 
-    switch (gamemode) {
-        case 1:
-            do {
+        switch (gamemode) {
+            case 1:
                 mainLogo(); // logo juego
                 startGame(); // solicitar personaje
                 enemyCharacter(); // escoger el personaje rival
@@ -90,15 +92,13 @@ void main(String[] args) {
                 combatController(); // bucle principal de la partida
                     // combate(), enemyAI()...
                 sleep(1000000000L); endOfTheRoad();
-                
+                    
                 System.out.println();
                 System.out.println("Play again? S / N");
                 loop = (scan.next().toLowerCase().equals("s")) ? true:false;
-            } while (loop);
-            break;
+                break;
 
-        case 2:
-            do {
+            case 2:
                 gameInfiniteMode = true;
                 mainLogo(); // logo juego
                 sleep(1000000000L);
@@ -108,13 +108,13 @@ void main(String[] args) {
                 combatController(); // bucle principal de la partida
                     // combate(), enemyAI()...
                 sleep(1000000000L); endOfTheRoad();
-                
+                    
                 System.out.println();
                 System.out.println("Play again? S / N");
                 loop = (scan.next().toLowerCase().equals("s")) ? true:false;
-            } while (loop);
-            break;
-    }    
+                break;
+        }
+    } while (loop);    
 
 
 
