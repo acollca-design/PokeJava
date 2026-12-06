@@ -1,7 +1,7 @@
 // PokeJava (nintendo no me demandes)
 import java.util.Scanner;
 import java.util.Random;
-
+Scanner scan = new Scanner(System.in);
 
 
 // Datos de partida
@@ -57,7 +57,6 @@ String objectName = "";
 
 
 void main(String[] args) {
-    Scanner scan = new Scanner(System.in);
     boolean loop = false;
     boolean tutorial = false;
 
@@ -87,6 +86,8 @@ void main(String[] args) {
     
     } while (loop);
 
+
+    scan.close();
 }
 
 
@@ -105,7 +106,6 @@ public void sleep(long total) {
 }
 
 public int scanNum(int max, int min) {
-    Scanner scan = new Scanner(System.in);
     int input = scan.nextInt();
     while (input < min || input > max) {
         System.out.print("Esa opción no existe. Elige 1, 2 o 3: ");
@@ -476,7 +476,7 @@ public int showAttackMenu(int idCh) {
         case 2:
             return chCommon2;
         case 3:
-            // Special attack is identified with 0
+            // Special attack is identified with 99
             return 99;
     }
     return -1;
@@ -579,7 +579,6 @@ public void showExplanation() {
 
     System.out.println("Estás listo...");
     System.out.println("(PD: literalmente pon cualquier cosa y dale al enter)");
-    Scanner scan = new Scanner(System.in);
     scan.next();
 }
 
@@ -691,7 +690,7 @@ public int characterData(int indice) {
             chLine1 = "        /\\        ";
             chLine2 = "       /  \\       ";
             chLine3 = "   ___/____\\___   ";
-            chLine4 = "   \\  (o o)    /   ";
+            chLine4 = "   \\  (o o)    /  ";
             chLine5 = "    \\___^____/    ";
 
             chCommon1 = 5;
