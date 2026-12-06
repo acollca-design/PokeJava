@@ -240,7 +240,7 @@ public void enemyAI() {
             // Estoy en peligro?
             if (enemyHealth < chHealth * 0.35) {
                 // Tengo bastante energía?
-                if (chEnergy >= 20){
+                if (enemyHealth >= 20){
                     // Ataco con algo
                     int randomL = random.nextInt(1, 2 +1);
                     int ataqueId = (randomL == 1) ? chCommon1 : chCommon2;
@@ -251,7 +251,7 @@ public void enemyAI() {
                 }
             } else {
                 // Voy bien de energía?
-                if (chEnergy >= 20){
+                if (enemyHealth >= 20){
                     // Ataco con algo
                     int randomL = random.nextInt(1, 2 +1);
                     int ataqueId = (randomL == 1) ? chCommon1 : chCommon2;
@@ -709,7 +709,7 @@ public int objectData(int indice, boolean usar){
                         System.out.println("Has recuperado 10 de vida!");
 
                         characterData(playerCh);
-                        if (playerHealth > chHealth); {
+                        if (playerHealth > chHealth) {
                             playerHealth = chHealth;
                         }
                         return 1;
@@ -722,16 +722,16 @@ public int objectData(int indice, boolean usar){
 
             case 2:
                 objectName = "Pocion Max";
-                objectDesc = "Cura 30 puntos de vida, 20% de que funcione";
+                objectDesc = "Cura 30 puntos de vida, 25% de que funcione";
                 if (usar){
                     Random random = new Random();
                     int suerte = random.nextInt(1, 4 +1);
-                    if (suerte == 2 || suerte == 4){
+                    if (suerte == 4){
                         playerHealth += 30;
                         System.out.println("Has recuperado 30 de vida!");
 
                         characterData(playerCh);
-                        if (playerHealth > chHealth); {
+                        if (playerHealth > chHealth) {
                             playerHealth = chHealth;
                         }
                         return 1;
