@@ -40,21 +40,18 @@ TÚ: Turbo
 ```
 ========================================
 1. Atacar   | 2. Objeto   | 3. No hacer nada  
+
 ----------     ----------     ------------  --> 1
 1. Dash | Daño: 20 | Energía: -25
 2. Kick | Daño: 15 | Energía: -15
 3. Turbo thing | Daño: 15 | Energía: -15
 
-========================================
-1. Atacar   | 2. Objeto   | 3. No hacer nada  
 ----------     ----------     ------------  --> 2
 1. Pocion Mini
 Cura 10 puntos de vida, 50% de que funcione
 2. Pocion Max
 Cura 30 puntos de vida, 20% de que funcione
 
-========================================
-1. Atacar   | 2. Objeto   | 3. No hacer nada  
 ----------     ----------     ------------  --> 3
 Lol
 ```
