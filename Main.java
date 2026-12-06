@@ -189,6 +189,7 @@ public static void main(String[] args) {
                 break;
         }
 
+        gameInfiniteMode = false;
         System.out.println();
         System.out.println("Play again? S / N");
         loop = (scan.next().toLowerCase().equals("s")) ? true:false;
