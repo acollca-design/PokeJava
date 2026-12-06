@@ -558,6 +558,12 @@ public void showObjectsMenu() {
 public void endOfTheRoad(){
     System.out.println();
     System.out.println("=== THE END. ===");
+    if (gameInfiniteMode) {System.out.println("Infinite Mode");}
+
+    if (gameInfiniteMode) {
+        System.out.println("Has aguantado " + gameInfiniteWins + " combates");
+    }
+
 
     if ((enemyEnergy <= 0 && playerEnergy <= 0) || (enemyHealth <= 0 && playerHealth <= 0)) {
         System.out.println("Los dos disteis lo mejor de vosotros");
@@ -598,7 +604,9 @@ public void endOfTheRoad(){
     }
     sleep(5000000000L);
 
+    System.out.println();
     System.out.println("It has been a good run. GG");
+    System.out.println();
 }
 
 public void showExplanation() {
