@@ -743,14 +743,14 @@ public int characterData(int indice) {
 
             chCommon1 = 1;
             chCommon2 = 2;
-            chSpecialDamage = 46;
+            chSpecialDamage = 52;
             chSpecialName = "Slam Sísmico";
 
-            chDefense = 80;
-            chAttack = 70;
+            chDefense = 70;
+            chAttack = 60;
             chSpeed = 20;
-            chHealth = 180;
-            chEnergy = 110;
+            chHealth = 190;
+            chEnergy = 100;
             break;
 
         case 2:
@@ -763,7 +763,7 @@ public int characterData(int indice) {
 
             chCommon1 = 3;
             chCommon2 = 4;
-            chSpecialDamage = 49;
+            chSpecialDamage = 58;
             chSpecialName = "Zarpazo Relámpago";
 
             chDefense = 45;
@@ -783,10 +783,10 @@ public int characterData(int indice) {
 
             chCommon1 = 5;
             chCommon2 = 6;
-            chSpecialDamage = 47;
+            chSpecialDamage = 52;
             chSpecialName = "Turbo Overdrive";
 
-            chDefense = 60;
+            chDefense = 55;
             chAttack = 70;
             chSpeed = 80;
             chHealth = 180;
@@ -803,10 +803,10 @@ public int characterData(int indice) {
 
             chCommon1 = 7;
             chCommon2 = 8;
-            chSpecialDamage = 65;
+            chSpecialDamage = 68;
             chSpecialName = "Meteoro Arcano";
 
-            chDefense = 40;
+            chDefense = 35;
             chAttack = 95;
             chSpeed = 55;
             chHealth = 150;
@@ -823,12 +823,12 @@ public int characterData(int indice) {
 
             chCommon1 = 9;
             chCommon2 = 10;
-            chSpecialDamage = 58;
+            chSpecialDamage = 65;
             chSpecialName = "Tsunami de Folio";
 
-            chDefense = 40;
-            chAttack = 75;
-            chSpeed = 90;
+            chDefense = 35;
+            chAttack = 85;
+            chSpeed = 70;
             chHealth = 150;
             chEnergy = 130;
             break;
@@ -843,42 +843,42 @@ public int attackData(int indice){
 
             case 1:
                 attackName = "Puñetazo";
-                attackDamage = 8;
+                attackDamage = 10;
                 attackConsumedEnergy = 8;
                 attackPrecision = 95;
                 break;
 
             case 2:
                 attackName = "Cabezazo";
-                attackDamage = 16;
+                attackDamage = 20;
                 attackConsumedEnergy = 18;
                 attackPrecision = 75;
                 break;
 
             case 3:
                 attackName = "Arañazo";
-                attackDamage = 10;
-                attackConsumedEnergy = 6;
-                attackPrecision = 95;
+                attackDamage = 12;
+                attackConsumedEnergy = 5;
+                attackPrecision = 100;
                 break;
 
             case 4:
                 attackName = "Mordisco";
-                attackDamage = 20;
-                attackConsumedEnergy = 16;
+                attackDamage = 21;
+                attackConsumedEnergy = 13;
                 attackPrecision = 80;
                 break;
 
             case 5:
                 attackName = "Derrape";
-                attackDamage = 9;
-                attackConsumedEnergy = 8;
-                attackPrecision = 90;
+                attackDamage = 11;
+                attackConsumedEnergy = 9;
+                attackPrecision = 95;
                 break;
 
             case 6:
                 attackName = "Atropello";
-                attackDamage = 18;
+                attackDamage = 20;
                 attackConsumedEnergy = 17;
                 attackPrecision = 80;
                 break;
@@ -886,29 +886,29 @@ public int attackData(int indice){
             case 7:
                 attackName = "Chispa";
                 attackDamage = 11;
-                attackConsumedEnergy = 8;
-                attackPrecision = 95;
+                attackConsumedEnergy = 9;
+                attackPrecision = 100;
                 break;
 
             case 8:
                 attackName = "Bola de Fuego";
-                attackDamage = 25;
-                attackConsumedEnergy = 20;
+                attackDamage = 27;
+                attackConsumedEnergy = 22;
                 attackPrecision = 75;
                 break;
 
             case 9:
                 attackName = "Tajo de Papel";
-                attackDamage = 14;
+                attackDamage = 15;
                 attackConsumedEnergy = 7;
                 attackPrecision = 95;
                 break;
 
             case 10:
                 attackName = "Avión Kamikaze";
-                attackDamage = 27;
-                attackConsumedEnergy = 17;
-                attackPrecision = 75;
+                attackDamage = 35;
+                attackConsumedEnergy = 19;
+                attackPrecision = 65;
                 break;
 
             case 99: // Especial
@@ -967,13 +967,13 @@ public int objectData(int indice, boolean usar, int type){
 
         case 2:
             objectName = "Pocion Max";
-            objectDesc = "Cura 50 puntos de vida, 35% de que funcione";
+            objectDesc = "Cura 45 puntos de vida, 40% de que funcione";
             if (usar){
                 Random random = new Random();
-                int suerte = random.nextInt(1, 4 +1);
-                if (suerte <= 3){
-                    actionHealth += 50;
-                    System.out.println("Has recuperado 50 de vida!");
+                int suerte = random.nextInt(1, 5 +1);
+                if (suerte <= 2){
+                    actionHealth += 45;
+                    System.out.println("Has recuperado 45 de vida!");
 
                     characterData(playerCh);
                     if (actionHealth > actionMaxHealth) {
