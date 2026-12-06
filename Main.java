@@ -124,7 +124,6 @@ public void clean(){
 public void doAttack(int id, int tipo) {
     Random rand = new Random();
 
-    attackData(id);
     int idAtacante;
     int idDefensor;
     if (tipo == 1) {
@@ -135,6 +134,7 @@ public void doAttack(int id, int tipo) {
         idDefensor = playerCh;
     }
     characterData(idAtacante);
+    attackData(id);
     String nombreAtacante = chName;
     int atkAtacante = chAttack;
     int maxEnergiaAtacante = chEnergy;
@@ -462,11 +462,11 @@ public void deform(){
 public int showAttackMenu(int idCh) {
     characterData(idCh);
     attackData(chCommon1);
-    System.out.println("1. " + attackName + " | Daño: " + attackDamage + " | Energía: -" + attackConsumedEnergy);
+    System.out.println("1. " + attackName + " | Daño: " + attackDamage + " | Energía: -" + attackConsumedEnergy + " | Precisión: " + attackPrecision );
     attackData(chCommon2);
-    System.out.println("2. " + attackName + " | Daño: " + attackDamage + " | Energía: -" + attackConsumedEnergy);
-    // ataques(special); Special attack is not defined on the ataques main list
-    System.out.println("3. " + chName + " thing" + " | Daño: " + attackDamage + " | Energía: -" + attackConsumedEnergy);
+    System.out.println("2. " + attackName + " | Daño: " + attackDamage + " | Energía: -" + attackConsumedEnergy + " | Precisión: " + attackPrecision );
+    attackData(99);
+    System.out.println("3. " + attackName + " | Daño: " + attackDamage + " | Energía: -" + attackConsumedEnergy + " | Precisión: " + attackPrecision );
     
     int opcionAtaque = scanNum(3, 1);
 
@@ -477,7 +477,7 @@ public int showAttackMenu(int idCh) {
             return chCommon2;
         case 3:
             // Special attack is identified with 0
-            return 0;
+            return 99;
     }
     return -1;
 }
@@ -680,15 +680,22 @@ public int attackData(int indice){
                 attackName = "Dash";
                 attackDamage = 20;
                 attackConsumedEnergy = 25;
-                attackPrecision = 50;
+                attackPrecision = 70;
                 break;
 
             case 3:
                 attackName = "Kick";
                 attackDamage = 15;
                 attackConsumedEnergy = 15;
-                attackPrecision = 60;
+                attackPrecision = 80;
                 break;
+            
+            case 99:
+                attackName = chName + " special thing";
+                attackDamage = chSpecialDamage;
+                attackConsumedEnergy = 40;
+                attackPrecision = 100;
+
 
         }
         return 0;
