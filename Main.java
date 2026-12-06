@@ -50,8 +50,8 @@ String objectName = "";
 
 
 void main(String[] args) {
-    mainMenu(); // logo juego
-    inicioJuego(); // solicitar personaje
+    mainLogo(); // logo juego
+    startGame(); // solicitar personaje
     enemyCharacter(); // escoger el personaje rival
     preBattle(); // enseñar la intro del combate
     combateChecks(); // bucle principal de la partida
@@ -92,10 +92,10 @@ public void clean(){
 }
 
 
-public void ataque(int id, int tipo) {
+public void doAttack(int id, int tipo) {
     Random rand = new Random();
 
-    ataques(id);
+    attackData(id);
     int idAtacante;
     int idDefensor;
     if (tipo == 1) {
@@ -105,13 +105,13 @@ public void ataque(int id, int tipo) {
         idAtacante = enemyCh;
         idDefensor = playerCh;
     }
-    personajes(idAtacante);
+    characterData(idAtacante);
     String nombreAtacante = chName;
     int atkAtacante = chAttack;
     int maxEnergiaAtacante = chEnergy;
     //int idEspecial = specialDamage;
 
-    personajes(idDefensor);
+    characterData(idDefensor);
     String nombreDefensor = chName;
     int defDefensor = chDefense;
 
@@ -180,17 +180,17 @@ public void enemyAI() {
     int energy = enemyEnergy;
     int character = enemyCh; */
 
-    personajes(enemyCh);
+    characterData(enemyCh);
 
     Random random = new Random();
 
     // Tiene el jugador poca vida?
     if (playerHealth <= 20){
-        ataque(2, 2);
+        doAttack(2, 2);
     } else {
         // Tengo full energía?
         if (enemyEnergy >= chEnergy) {
-            ataque(3, 2);
+            doAttack(3, 2);
         } else {
             // Estoy en peligro?
             if (enemyHealth < chHealth * 0.35) {
@@ -198,7 +198,7 @@ public void enemyAI() {
                 if (chEnergy >= 20){
                     int randomL = random.nextInt(1, 2);
                     int ataqueId = (randomL == 1) ? chCommon1 : chCommon2;
-                    ataque(ataqueId, 2);
+                    doAttack(ataqueId, 2);
                 } else {
                     // int randomL = random.nextInt(1, 2);
                     // usar objeto
@@ -207,7 +207,7 @@ public void enemyAI() {
                 if (chEnergy >= 20){
                     int randomL = random.nextInt(1, 2);
                     int ataqueId = (randomL == 1) ? chCommon1 : chCommon2;
-                    ataque(ataqueId, 2);
+                    doAttack(ataqueId, 2);
                 } else {
                     // descansar / recuperar energía 
                     // (no sé si no hacer nada o con objeto)
@@ -223,16 +223,16 @@ public void enemyAI() {
 // ===  FUNCIONES DE MENU   === 
 // (son más largas y procesan lógica)
 
-public void inicioJuego() {
+public void startGame() {
     
     // Comenzar con la presentación de los personajes y permitir escoger uno
     System.out.println(" -------------------------------------");
     System.out.println(" ---> Elije tu personaje (número) <---");
     System.out.println(" -------------------------------------");
     sleep(1000000000L);
-    for(int i = 1; i <= personajes(0); i++){
+    for(int i = 1; i <= characterData(0); i++){
         // Carga personaje
-        personajes(i);
+        characterData(i);
         System.out.println();
 
         // Imprimir personaje
@@ -245,8 +245,8 @@ public void inicioJuego() {
         System.out.println(chLine5);
     }
 
-    playerCh = scanNum(personajes(0),1);
-    personajes(playerCh);
+    playerCh = scanNum(characterData(0),1);
+    characterData(playerCh);
     clean();
     System.out.println("--> Has escogido a " + chName);
 }
@@ -254,22 +254,22 @@ public void inicioJuego() {
 
 public void enemyCharacter() {
     Random random = new Random();
-    enemyCh = random.nextInt(1, personajes(0));
+    enemyCh = random.nextInt(1, characterData(0));
     sleep(1000000000L);
-    personajes(enemyCh);
+    characterData(enemyCh);
     System.out.println("¡¡ Vas a luchar contra " + chName + " !!");
 }
 
 public void preBattle(){
-    personajes(playerCh); playerHealth = chHealth; playerEnergy = (chEnergy / 3) * 2;
-    personajes(enemyCh); enemyHealth = chHealth; enemyEnergy = (chEnergy / 3) * 2;
+    characterData(playerCh); playerHealth = chHealth; playerEnergy = (chEnergy / 3) * 2;
+    characterData(enemyCh); enemyHealth = chHealth; enemyEnergy = (chEnergy / 3) * 2;
 
     System.out.println();
-    personajes(playerCh); System.out.print(chLine1); System.out.print("     ╔╗  ╔╗╔═══╗     "); personajes(enemyCh); System.out.println(chLine1);
-    personajes(playerCh); System.out.print(chLine2); System.out.print("     ║╚╗╔╝║║╔═╗║     "); personajes(enemyCh); System.out.println(chLine2);
-    personajes(playerCh); System.out.print(chLine3); System.out.print("     ╚╗║║╔╝║╚══╗     "); personajes(enemyCh); System.out.println(chLine3);
-    personajes(playerCh); System.out.print(chLine4); System.out.print("      ║╚╝║ ╚══╗║     "); personajes(enemyCh); System.out.println(chLine4);
-    personajes(playerCh); System.out.print(chLine5); System.out.print("      ╚╗╔╝ ║╚═╝║     "); personajes(enemyCh); System.out.println(chLine5);
+    characterData(playerCh); System.out.print(chLine1); System.out.print("     ╔╗  ╔╗╔═══╗     "); characterData(enemyCh); System.out.println(chLine1);
+    characterData(playerCh); System.out.print(chLine2); System.out.print("     ║╚╗╔╝║║╔═╗║     "); characterData(enemyCh); System.out.println(chLine2);
+    characterData(playerCh); System.out.print(chLine3); System.out.print("     ╚╗║║╔╝║╚══╗     "); characterData(enemyCh); System.out.println(chLine3);
+    characterData(playerCh); System.out.print(chLine4); System.out.print("      ║╚╝║ ╚══╗║     "); characterData(enemyCh); System.out.println(chLine4);
+    characterData(playerCh); System.out.print(chLine5); System.out.print("      ╚╗╔╝ ║╚═╝║     "); characterData(enemyCh); System.out.println(chLine5);
     sleep(10000000000L);
     clean();
 }
@@ -280,20 +280,20 @@ public void combateChecks(){
         // Time to play
 
         // Player turn
-        int player = combate();
+        int player = showCombatScreen();
         switch (player) { // Acciones del usuario
             case 0:
                 break;
             case 1: // Ataque
-                int ataqueId = combateMenuAtaque(playerCh); // Mostrar menú de ataques
+                int ataqueId = showAttackMenu(playerCh); // Mostrar menú de ataques
                 clean();
-                ataque(ataqueId, 1);
+                doAttack(ataqueId, 1);
                 break;
             case 2: // Objetos
-                combateMenuObjetos(); // Mostrar menú de objetos
-                int opcionObjeto = scanNum(objetos(0, false), 1);
+                showObjectsMenu(); // Mostrar menú de objetos
+                int opcionObjeto = scanNum(objectData(0, false), 1);
                 clean();
-                objetos(opcionObjeto, true);
+                objectData(opcionObjeto, true);
                 break;
             case 3: // NADA
                 clean();
@@ -344,9 +344,9 @@ public void combateChecks(){
 
 }
 
-public int combate(){
+public int showCombatScreen(){
     System.out.println("========================================");
-    personajes(enemyCh);
+    characterData(enemyCh);
 
     System.out.println("RIVAL: " + chName);
     lifeBars(chHealth, enemyHealth, "■"); System.out.print(" "); System.out.println(enemyHealth + " / " + chHealth);
@@ -360,7 +360,7 @@ public int combate(){
     System.out.println(chLine5);
 
     System.out.println("----------------------------------------");
-    personajes(playerCh);
+    characterData(playerCh);
 
     System.out.println("TÚ: " + chName);
     lifeBars(chHealth, playerHealth, "■"); System.out.print(" "); System.out.println(playerHealth + " / " + chHealth);
@@ -406,11 +406,11 @@ public void deform(){
     chLine5 = " " + chLine5;
 }
 
-public int combateMenuAtaque(int idCh) {
-    personajes(idCh);
-    ataques(chCommon1);
+public int showAttackMenu(int idCh) {
+    characterData(idCh);
+    attackData(chCommon1);
     System.out.println("1. " + attackName + " | Daño: " + attackDamage + " | Energía: -" + attackConsumedEnergy);
-    ataques(chCommon2);
+    attackData(chCommon2);
     System.out.println("2. " + attackName + " | Daño: " + attackDamage + " | Energía: -" + attackConsumedEnergy);
     // ataques(special); Special attack is not defined on the ataques main list
     System.out.println("3. " + chName + " thing" + " | Daño: " + attackDamage + " | Energía: -" + attackConsumedEnergy);
@@ -429,9 +429,9 @@ public int combateMenuAtaque(int idCh) {
     return -1;
 }
 
-public void combateMenuObjetos() {
-    for (int i = 1; i < objetos(0, false); i++){
-        objetos(i, false);
+public void showObjectsMenu() {
+    for (int i = 1; i < objectData(0, false); i++){
+        objectData(i, false);
         System.out.println(i + ". " + objectName);
         System.out.println(objectDesc);
     }
@@ -449,7 +449,7 @@ public void endOfTheRoad(){
 // ===        DATOS         === 
 // (almacenan a los personajes, logos, ataques, etc. No tienen lógica)
 
-public void mainMenu() {
+public void mainLogo() {
     System.out.println("██████╗  ██████╗ ██╗  ██╗███████╗     ██╗ █████╗ ██╗   ██╗ █████╗ ");
     System.out.println("██╔══██╗██╔═══██╗██║ ██╔╝██╔════╝     ██║██╔══██╗██║   ██║██╔══██╗");
     System.out.println("██████╔╝██║   ██║█████╔╝ █████╗       ██║███████║██║   ██║███████║");
@@ -460,7 +460,7 @@ public void mainMenu() {
     sleep(10000000000L);
 }
 
-public int personajes(int indice) {
+public int characterData(int indice) {
     switch (indice) {
         case 0: // Hace como un lenght
             return 3;
@@ -523,7 +523,7 @@ public int personajes(int indice) {
     return 0;
 }
 
-public int ataques(int indice){
+public int attackData(int indice){
         switch (indice) {
             case 0:
                 return 3;
@@ -552,7 +552,7 @@ public int ataques(int indice){
         return 0;
 }
 
-public int objetos(int indice, boolean usar){
+public int objectData(int indice, boolean usar){
         switch (indice) {
             case 0:
                 return 3;
@@ -566,7 +566,7 @@ public int objetos(int indice, boolean usar){
                         playerHealth += 10;
                         System.out.println("Has recuperado 10 de vida!");
 
-                        personajes(playerCh);
+                        characterData(playerCh);
                         if (playerHealth > chHealth); {
                             playerHealth = chHealth;
                         }
@@ -588,7 +588,7 @@ public int objetos(int indice, boolean usar){
                         playerHealth += 30;
                         System.out.println("Has recuperado 30 de vida!");
 
-                        personajes(playerCh);
+                        characterData(playerCh);
                         if (playerHealth > chHealth); {
                             playerHealth = chHealth;
                         }
