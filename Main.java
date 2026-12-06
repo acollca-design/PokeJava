@@ -1,4 +1,4 @@
-﻿// PokeJava (nintendo no me demandes)
+// PokeJava (nintendo no me demandes)
 import java.util.Scanner;
 import java.util.Random;
 
