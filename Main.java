@@ -249,14 +249,14 @@ public void doAttack(int id, int tipo) {
 
 public void doRest(int type){
     if (type == 1) {
-        playerEnergy += 10;
+        playerEnergy += 15;
         characterData(playerCh);
-        System.out.println("Se ha tomado un descanso. " + chName + " recupera 10 puntos extra de energía.");
+        System.out.println("Se ha tomado un descanso. " + chName + " recupera 15 puntos extra de energía.");
     }
     else if (type == 2) {
-        enemyEnergy += 10;
+        enemyEnergy += 15;
         characterData(enemyCh);
-        System.out.println("Se ha tomado un descanso. " + chName + " recupera 10 puntos extra de energía.");
+        System.out.println("Se ha tomado un descanso. " + chName + " recupera 15 puntos extra de energía.");
     } 
     else {
 
@@ -265,11 +265,6 @@ public void doRest(int type){
 
 public void enemyAI() {
     // https://i.redd.it/0qd13jgn1zb91.jpg
-
-/*  int health = enemyHealth;
-    int energy = enemyEnergy;
-    int character = enemyCh; */
-
     characterData(enemyCh);
     System.out.print("RIVAL: ");
     Random random = new Random();
@@ -355,7 +350,7 @@ public void enemyCharacter() {
 public void preBattle(){
     characterData(enemyCh); 
         enemyHealth = chHealth; 
-        enemyEnergy = (chEnergy / 3) * 2;
+        enemyEnergy = 40;
 
     characterData(playerCh); 
         if (gameInfiniteMode && gameInfiniteWins >= 1){
@@ -363,12 +358,12 @@ public void preBattle(){
             playerHealth = playerHealth + HalfLife;
             if (playerHealth > chHealth) {playerHealth = chHealth;}
 
-            int HalfEnergy = (chEnergy / 3) * 2;
+            int HalfEnergy = 20;
             playerEnergy = playerEnergy + HalfEnergy;
             if (playerEnergy > chEnergy) {playerEnergy = chEnergy;}
         } else {
             playerHealth = chHealth; 
-            playerEnergy = (chEnergy / 3) * 2;
+            playerEnergy = 40;
         }
 
     System.out.println();
@@ -688,15 +683,15 @@ public int characterData(int indice) {
             chLine5 = "   '-------'     ";
 
             chCommon1 = 1;
-            chCommon2 = 3;
-            chSpecialDamage = 45;
+            chCommon2 = 2;
+            chSpecialDamage = 46;
             chSpecialName = "Slam Sísmico";
 
-            chDefense = 95;
-            chAttack = 80;
-            chSpeed = 25;
-            chHealth = 130;
-            chEnergy = 50;
+            chDefense = 80;
+            chAttack = 70;
+            chSpeed = 20;
+            chHealth = 180;
+            chEnergy = 110;
             break;
 
         case 2:
@@ -707,15 +702,15 @@ public int characterData(int indice) {
             chLine4 = "   )         (    ";
             chLine5 = "  (           )   ";
 
-            chCommon1 = 2;
-            chCommon2 = 3;
-            chSpecialDamage = 38;
+            chCommon1 = 3;
+            chCommon2 = 4;
+            chSpecialDamage = 49;
             chSpecialName = "Zarpazo Relámpago";
 
-            chDefense = 35;
-            chAttack = 85;
+            chDefense = 45;
+            chAttack = 75;
             chSpeed = 100;
-            chHealth = 90;
+            chHealth = 160;
             chEnergy = 120;
             break;
 
@@ -727,16 +722,16 @@ public int characterData(int indice) {
             chLine4 = " )  _          )  ";
             chLine5 = " '-(_)------(_)-' ";
 
-            chCommon1 = 2;
-            chCommon2 = 3;
-            chSpecialDamage = 42;
+            chCommon1 = 5;
+            chCommon2 = 6;
+            chSpecialDamage = 47;
             chSpecialName = "Turbo Overdrive";
 
             chDefense = 60;
             chAttack = 70;
-            chSpeed = 75;
-            chHealth = 105;
-            chEnergy = 150;
+            chSpeed = 80;
+            chHealth = 180;
+            chEnergy = 140;
             break;
 
         case 4:
@@ -747,16 +742,16 @@ public int characterData(int indice) {
             chLine4 = "    ( o  o )    | ";
             chLine5 = "    /| == |\\___/  ";
 
-            chCommon1 = 4;
-            chCommon2 = 6;
-            chSpecialDamage = 50;
+            chCommon1 = 7;
+            chCommon2 = 8;
+            chSpecialDamage = 65;
             chSpecialName = "Meteoro Arcano";
 
             chDefense = 40;
-            chAttack = 90;
-            chSpeed = 65;
-            chHealth = 85;
-            chEnergy = 180;
+            chAttack = 95;
+            chSpeed = 55;
+            chHealth = 150;
+            chEnergy = 150;
             break;
 
         case 5:
@@ -767,16 +762,16 @@ public int characterData(int indice) {
             chLine4 = "   \\  (o o)    /  ";
             chLine5 = "    \\___^____/    ";
 
-            chCommon1 = 5;
-            chCommon2 = 3;
-            chSpecialDamage = 48;
+            chCommon1 = 9;
+            chCommon2 = 10;
+            chSpecialDamage = 58;
             chSpecialName = "Tsunami de Folio";
 
-            chDefense = 25;
+            chDefense = 40;
             chAttack = 75;
             chSpeed = 90;
-            chHealth = 70;
-            chEnergy = 140;
+            chHealth = 150;
+            chEnergy = 130;
             break;
     }
     return 0;
@@ -785,56 +780,82 @@ public int characterData(int indice) {
 public int attackData(int indice){
         switch (indice) {
             case 0:
-                return 6;
-            
+                return 10;
+
             case 1:
-                attackName = "Punch";
-                attackDamage = 25;
-                attackConsumedEnergy = 20;
+                attackName = "Puñetazo";
+                attackDamage = 8;
+                attackConsumedEnergy = 8;
                 attackPrecision = 95;
                 break;
 
             case 2:
-                attackName = "Dash";
-                attackDamage = 20;
-                attackConsumedEnergy = 25;
-                attackPrecision = 70;
-                break;
-
-            case 3:
-                attackName = "Kick";
-                attackDamage = 15;
-                attackConsumedEnergy = 15;
-                attackPrecision = 80;
-                break;
-
-            case 4:
-                attackName = "Bola de Fuego";
-                attackDamage = 30;
-                attackConsumedEnergy = 30;
+                attackName = "Cabezazo";
+                attackDamage = 16;
+                attackConsumedEnergy = 18;
                 attackPrecision = 75;
                 break;
 
+            case 3:
+                attackName = "Arañazo";
+                attackDamage = 10;
+                attackConsumedEnergy = 6;
+                attackPrecision = 95;
+                break;
+
+            case 4:
+                attackName = "Mordisco";
+                attackDamage = 20;
+                attackConsumedEnergy = 16;
+                attackPrecision = 80;
+                break;
+
             case 5:
-                attackName = "Tajo de Papel";
-                attackDamage = 24;
-                attackConsumedEnergy = 15;
+                attackName = "Derrape";
+                attackDamage = 9;
+                attackConsumedEnergy = 8;
                 attackPrecision = 90;
                 break;
 
             case 6:
-                attackName = "Golpe Relámpago";
+                attackName = "Atropello";
                 attackDamage = 18;
-                attackConsumedEnergy = 12;
-                attackPrecision = 90;
+                attackConsumedEnergy = 17;
+                attackPrecision = 80;
                 break;
-            
 
+            case 7:
+                attackName = "Chispa";
+                attackDamage = 11;
+                attackConsumedEnergy = 8;
+                attackPrecision = 95;
+                break;
 
-            case 99:
+            case 8:
+                attackName = "Bola de Fuego";
+                attackDamage = 25;
+                attackConsumedEnergy = 20;
+                attackPrecision = 75;
+                break;
+
+            case 9:
+                attackName = "Tajo de Papel";
+                attackDamage = 14;
+                attackConsumedEnergy = 7;
+                attackPrecision = 95;
+                break;
+
+            case 10:
+                attackName = "Avión Kamikaze";
+                attackDamage = 27;
+                attackConsumedEnergy = 17;
+                attackPrecision = 75;
+                break;
+
+            case 99: // Especial
                 attackName = chSpecialName;
                 attackDamage = chSpecialDamage;
-                attackConsumedEnergy = 40;
+                attackConsumedEnergy = 100;
                 attackPrecision = 100;
         }
         return 0;
@@ -868,18 +889,15 @@ public int objectData(int indice, boolean usar, int type){
             return 3;
         case 1:
             objectName = "Pocion Mini";
-            objectDesc = "Cura 10 puntos de vida, 50% de que funcione";
+            objectDesc = "Cura 20 puntos de vida, 75% de que funcione";
             if (usar){
                 Random random = new Random();
                 int suerte = random.nextInt(1, 4 +1);
-                if (suerte == 2 || suerte == 4){
-                    actionHealth += 10;
-                    System.out.println("Has recuperado 10 de vida!");
-
-                    characterData(playerCh);
-                    if (actionHealth > actionMaxHealth) {
-                        actionHealth = actionMaxHealth;
-                    }
+                if (suerte <= 3){
+                    actionHealth += 20;
+                    System.out.println("Has recuperado 20 de vida!");
+                    actionHealth = Math.min(actionHealth, actionMaxHealth);
+                    if (type == 1) { playerHealth = actionHealth; } else { enemyHealth = actionHealth; }
                     return 1;
                 } else {
                     System.out.println("Skill issue");
@@ -890,13 +908,13 @@ public int objectData(int indice, boolean usar, int type){
 
         case 2:
             objectName = "Pocion Max";
-            objectDesc = "Cura 30 puntos de vida, 25% de que funcione";
+            objectDesc = "Cura 50 puntos de vida, 35% de que funcione";
             if (usar){
                 Random random = new Random();
                 int suerte = random.nextInt(1, 4 +1);
-                if (suerte == 4){
-                    actionHealth += 30;
-                    System.out.println("Has recuperado 30 de vida!");
+                if (suerte <= 3){
+                    actionHealth += 20;
+                    System.out.println("Has recuperado 20 de vida!");
 
                     characterData(playerCh);
                     if (actionHealth > actionMaxHealth) {
@@ -912,12 +930,12 @@ public int objectData(int indice, boolean usar, int type){
             
         case 3:
             objectName = "Bebida energética";
-            objectDesc = "Recupera 25 puntos de energía, 60% de que funcione";
+            objectDesc = "Recupera 40 puntos de energía, 60% de que funcione";
             if (usar){
                 Random random = new Random();
                 int suerte = random.nextInt(1, 5 +1);
                 if (suerte <= 3){
-                    actionEnergy += 25;
+                    actionEnergy += 40;
                     System.out.println("Has recuperado 25 de energía!");
 
                     characterData(playerCh);
