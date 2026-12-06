@@ -616,7 +616,7 @@ public int characterData(int indice) {
 
             chCommon1 = 1;
             chCommon2 = 3;
-            chSpecialDamage = 1;
+            chSpecialDamage = 45;
 
             chDefense = 95;
             chAttack = 80;
@@ -635,7 +635,7 @@ public int characterData(int indice) {
 
             chCommon1 = 2;
             chCommon2 = 3;
-            chSpecialDamage = 2;
+            chSpecialDamage = 38;
 
             chDefense = 35;
             chAttack = 85;
@@ -654,7 +654,7 @@ public int characterData(int indice) {
 
             chCommon1 = 2;
             chCommon2 = 3;
-            chSpecialDamage = 3;
+            chSpecialDamage = 42;
 
             chDefense = 60;
             chAttack = 70;
@@ -672,7 +672,7 @@ public int characterData(int indice) {
 
             chCommon1 = 4;
             chCommon2 = 6;
-            chSpecialDamage = 4;
+            chSpecialDamage = 50;
 
             chDefense = 40;
             chAttack = 90;
@@ -691,7 +691,7 @@ public int characterData(int indice) {
 
             chCommon1 = 5;
             chCommon2 = 1;
-            chSpecialDamage = 5;
+            chSpecialDamage = 55;
 
             chDefense = 85;
             chAttack = 95;
