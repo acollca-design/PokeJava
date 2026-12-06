@@ -1,4 +1,4 @@
-// PokeJava (nintendo no me demandes)
+﻿// PokeJava (nintendo no me demandes)
 import java.util.Scanner;
 import java.util.Random;
 
@@ -50,13 +50,24 @@ String objectName = "";
 
 
 void main(String[] args) {
-    mainLogo(); // logo juego
-    startGame(); // solicitar personaje
-    enemyCharacter(); // escoger el personaje rival
-    preBattle(); // enseñar la intro del combate
-    combatController(); // bucle principal de la partida
-        // combate(), enemyAI()...
-    endOfTheRoad();
+    Scanner scan = new Scanner(System.in);
+    boolean loop = false;
+
+    do {
+        mainLogo(); // logo juego
+        startGame(); // solicitar personaje
+        enemyCharacter(); // escoger el personaje rival
+        preBattle(); // enseñar la intro del combate
+        combatController(); // bucle principal de la partida
+            // combate(), enemyAI()...
+        sleep(1000000000L); endOfTheRoad();
+        
+        System.out.println();
+        System.out.println("Play again? S / N");
+        loop = (scan.next().toLowerCase().equals("s")) ? true:false;
+    
+    } while (loop);
+
 }
 
 
