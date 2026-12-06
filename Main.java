@@ -987,8 +987,10 @@ public static int objectData(int indice, boolean usar, int type){
                 if (suerte <= 3){
                     actionHealth += 20;
                     System.out.println("Has recuperado 20 de vida!");
-                    actionHealth = Math.min(actionHealth, actionMaxHealth);
+                    
+                    if (actionHealth > actionMaxHealth) {actionHealth = actionMaxHealth;}
                     if (type == 1) { playerHealth = actionHealth; } else { enemyHealth = actionHealth; }
+
                     return 1;
                 } else {
                     System.out.println("Skill issue");
@@ -1007,10 +1009,9 @@ public static int objectData(int indice, boolean usar, int type){
                     actionHealth += 45;
                     System.out.println("Has recuperado 45 de vida!");
 
-                    characterData(playerCh);
-                    if (actionHealth > actionMaxHealth) {
-                        actionHealth = actionMaxHealth;
-                    }
+                    if (actionHealth > actionMaxHealth) {actionHealth = actionMaxHealth;}
+                    if (type == 1) { playerHealth = actionHealth; } else { enemyHealth = actionHealth; }
+
                     return 1;
                 } else {
                     System.out.println("Skill issue");
@@ -1029,10 +1030,9 @@ public static int objectData(int indice, boolean usar, int type){
                     actionEnergy += 40;
                     System.out.println("Has recuperado 40 de energía!");
 
-                    characterData(playerCh);
-                    if (actionEnergy > actionMaxEnergy) {
-                        actionEnergy = actionMaxEnergy;
-                    }
+                    if (actionEnergy > actionMaxEnergy) {actionEnergy = actionMaxEnergy;}
+                    if (type == 1) { playerEnergy = actionEnergy; } else { enemyEnergy = actionEnergy; }
+
                     return 1;
                 } else {
                     System.out.println("Te ha dado un parraque... pero sobrevives");
