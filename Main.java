@@ -33,6 +33,7 @@ int enemyCh = -1;
     int chCommon1 = 0;
     int chCommon2 = 0;
     int chSpecialDamage = 0;
+    String chSpecialName = "";
 
     // Estadisticas
     int chDefense = 0;
@@ -617,6 +618,7 @@ public int characterData(int indice) {
             chCommon1 = 1;
             chCommon2 = 3;
             chSpecialDamage = 45;
+            chSpecialName = "Slam Sísmico";
 
             chDefense = 95;
             chAttack = 80;
@@ -636,6 +638,7 @@ public int characterData(int indice) {
             chCommon1 = 2;
             chCommon2 = 3;
             chSpecialDamage = 38;
+            chSpecialName = "Zarpazo Relámpago";
 
             chDefense = 35;
             chAttack = 85;
@@ -655,6 +658,7 @@ public int characterData(int indice) {
             chCommon1 = 2;
             chCommon2 = 3;
             chSpecialDamage = 42;
+            chSpecialName = "Turbo Overdrive";
 
             chDefense = 60;
             chAttack = 70;
@@ -674,6 +678,7 @@ public int characterData(int indice) {
             chCommon1 = 4;
             chCommon2 = 6;
             chSpecialDamage = 50;
+            chSpecialName = "Meteoro Arcano";
 
             chDefense = 40;
             chAttack = 90;
@@ -693,6 +698,7 @@ public int characterData(int indice) {
             chCommon1 = 5;
             chCommon2 = 1;
             chSpecialDamage = 55;
+            chSpecialName = "Marea Devastadora";
 
             chDefense = 85;
             chAttack = 95;
@@ -754,7 +760,7 @@ public int attackData(int indice){
 
 
             case 99:
-                attackName = chName + " special thing";
+                attackName = chSpecialName;
                 attackDamage = chSpecialDamage;
                 attackConsumedEnergy = 40;
                 attackPrecision = 100;
