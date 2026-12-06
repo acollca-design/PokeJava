@@ -279,7 +279,7 @@ public void startGame() {
     System.out.println(" ---> Elije tu personaje (número) <---");
     System.out.println(" -------------------------------------");
     sleep(1000000000L);
-    for(int i = 1; i <= characterData(0); i++){
+    for(int i = 1; i < characterData(0); i++){
         // Carga personaje
         characterData(i);
         System.out.println();
