@@ -95,6 +95,7 @@ public void clean(){
 public void ataque(int id, int tipo) {
     Random rand = new Random();
 
+    ataques(id);
     int idAtacante;
     int idDefensor;
     if (tipo == 1) {
@@ -284,10 +285,9 @@ public void combateChecks(){
             case 0:
                 break;
             case 1: // Ataque
-                combateMenuAtaque(); // Mostrar menú de ataques
-                int opcionAtaque = scanNum(ataques(0), 1);
+                int ataqueId = combateMenuAtaque(playerCh); // Mostrar menú de ataques
                 clean();
-                ataque(opcionAtaque, 1);
+                ataque(ataqueId, 1);
                 break;
             case 2: // Objetos
                 combateMenuObjetos(); // Mostrar menú de objetos
@@ -406,8 +406,8 @@ public void deform(){
     chLine5 = " " + chLine5;
 }
 
-public void combateMenuAtaque() {
-    personajes(playerCh);
+public int combateMenuAtaque(int idCh) {
+    personajes(idCh);
     ataques(chCommon1);
     System.out.println("1. " + attackName + " | Daño: " + attackDamage + " | Energía: -" + attackConsumedEnergy);
     ataques(chCommon2);
@@ -415,6 +415,18 @@ public void combateMenuAtaque() {
     // ataques(special); Special attack is not defined on the ataques main list
     System.out.println("3. " + chName + " thing" + " | Daño: " + attackDamage + " | Energía: -" + attackConsumedEnergy);
     
+    int opcionAtaque = scanNum(3, 1);
+
+    switch (opcionAtaque) {
+        case 1:
+            return chCommon1;
+        case 2:
+            return chCommon2;
+        case 3:
+            // Special attack is identified with 0
+            return 0;
+    }
+    return -1;
 }
 
 public void combateMenuObjetos() {
