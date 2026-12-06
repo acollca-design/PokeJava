@@ -116,7 +116,7 @@ public int scanNum(int max, int min) {
 }
 
 public void clean(){
-    for(int i = 0; i < 20; i++){
+    for(int i = 0; i < 90; i++){
         System.out.println();
     }
 }
