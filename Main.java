@@ -202,6 +202,22 @@ public void doAttack(int id, int tipo) {
     }
 }
 
+public void doRest(int type){
+    if (type == 1) {
+        playerEnergy += 10;
+        characterData(playerCh);
+        System.out.println("Se ha tomado un descanso." + chName + " recupera 10 puntos extra de energía.");
+    }
+    else if (type == 2) {
+        enemyEnergy += 10;
+        characterData(enemyCh);
+        System.out.println("Se ha tomado un descanso." + chName + " recupera 10 puntos extra de energía.");
+    } 
+    else {
+
+    }
+}
+
 public void enemyAI() {
     // https://i.redd.it/0qd13jgn1zb91.jpg
 
@@ -242,7 +258,7 @@ public void enemyAI() {
                     doAttack(ataqueId, 2);
                 } else {
                     // Descanso
-                    enemyEnergy += 10;
+                    doRest(2);
                 }
             }
         }
@@ -329,8 +345,7 @@ public void combatController(){
                 break;
             case 3: // NADA
                 clean();
-                System.out.println("Decides descansar un poco...");
-                playerEnergy += 10;
+                doRest(1);
                 break;
         }
 
