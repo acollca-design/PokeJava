@@ -38,9 +38,9 @@ int enemyCh = -1;
 
 // Datos de ataque
 String attackName = "";
-    int attackDamage;
-    int attackConsumedEnergy;
-    int attackPrecision;
+    int attackDamage = 0;
+    int attackConsumedEnergy = 0;
+    int attackPrecision = 0;
 
 
 // Datos de objetos
