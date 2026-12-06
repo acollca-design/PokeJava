@@ -9,7 +9,9 @@ Scanner scan = new Scanner(System.in);
     boolean gameEnemyCritical = false;
     boolean gamePlayerCritical = false;
     boolean gamePlayerArchievement = false;
-    boolean gameInfiniteMode = false;
+
+boolean gameInfiniteMode = false;
+    int gameInfiniteWins = 0;
 
 // Datos de jugadores
 int playerCh = -1;
@@ -85,6 +87,7 @@ void main(String[] args) {
 
         switch (gamemode) {
             case 1:
+                gameInfiniteMode = false;
                 mainLogo(); // logo juego
                 startGame(); // solicitar personaje
                 enemyCharacter(); // escoger el personaje rival
@@ -92,10 +95,6 @@ void main(String[] args) {
                 combatController(); // bucle principal de la partida
                     // combate(), enemyAI()...
                 sleep(1000000000L); endOfTheRoad();
-                    
-                System.out.println();
-                System.out.println("Play again? S / N");
-                loop = (scan.next().toLowerCase().equals("s")) ? true:false;
                 break;
 
             case 2:
@@ -103,17 +102,30 @@ void main(String[] args) {
                 mainLogo(); // logo juego
                 sleep(1000000000L);
                 startGame(); // solicitar personaje
+
                 enemyCharacter(); // escoger el personaje rival
                 preBattle(); // enseñar la intro del combate
                 combatController(); // bucle principal de la partida
-                    // combate(), enemyAI()...
-                sleep(1000000000L); endOfTheRoad();
+                 // combate(), enemyAI()...
+
+                while (!(playerEnergy <= 0 || playerHealth <= 0)) {
+                    gameInfiniteWins++;
+
+                    System.out.println("=== PokeJava Infinite Mode ===");
+                    System.out.println("---> R O N D A  " + (gameInfiniteWins + 1));
                     
-                System.out.println();
-                System.out.println("Play again? S / N");
-                loop = (scan.next().toLowerCase().equals("s")) ? true:false;
+                    enemyCharacter(); // escoger el personaje rival
+                    preBattle(); // enseñar la intro del combate
+                    combatController(); // bucle principal de la partida
+                }
+
+                sleep(1000000000L); endOfTheRoad();
                 break;
         }
+
+        System.out.println();
+        System.out.println("Play again? S / N");
+        loop = (scan.next().toLowerCase().equals("s")) ? true:false;
     } while (loop);    
 
 
@@ -341,8 +353,23 @@ public void enemyCharacter() {
 }
 
 public void preBattle(){
-    characterData(playerCh); playerHealth = chHealth; playerEnergy = (chEnergy / 3) * 2;
-    characterData(enemyCh); enemyHealth = chHealth; enemyEnergy = (chEnergy / 3) * 2;
+    characterData(enemyCh); 
+        enemyHealth = chHealth; 
+        enemyEnergy = (chEnergy / 3) * 2;
+
+    characterData(playerCh); 
+        if (gameInfiniteMode && gameInfiniteWins >= 1){
+            int HalfLife = chHealth / 2; // λ
+            playerHealth = playerHealth + HalfLife;
+            if (playerHealth > chHealth) {playerHealth = chHealth;}
+
+            int HalfEnergy = (chEnergy / 3) * 2;
+            playerEnergy = playerEnergy + HalfEnergy;
+            if (playerEnergy > chEnergy) {playerEnergy = chEnergy;}
+        } else {
+            playerHealth = chHealth; 
+            playerEnergy = (chEnergy / 3) * 2;
+        }
 
     System.out.println();
     characterData(playerCh); System.out.print(chLine1); System.out.print("     ╔╗  ╔╗╔═══╗     "); characterData(enemyCh); System.out.println(chLine1);
@@ -430,6 +457,12 @@ public void combatController(){
 }
 
 public int showCombatScreen(){
+
+    if (gameInfiniteMode){
+        System.out.println("=== PokeJava Infinite Mode ===");
+        System.out.println("---> R O N D A  " + (gameInfiniteWins + 1));
+    }
+
     System.out.println("========================================");
     characterData(enemyCh);
 
@@ -637,7 +670,7 @@ public void mainLogo() {
 public int characterData(int indice) {
     switch (indice) {
         case 0: // Hace como un lenght
-            return 6;
+            return 5;
         case 1:
             chName = "La Roca";
             chLine1 = "    .---.__      ";
