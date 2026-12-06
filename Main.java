@@ -540,7 +540,8 @@ public void showExplanation() {
     System.out.println("Estas son las secciones que verás al jugar o_L");
     sleep(1000000000L);
 
-    System.out.print("Turbo usa Dash... ¡Falló!"); System.out.println("                    <--- Esto son los movimientos que se han producido tras cada turno");
+    System.out.println("--> Esto son los movimientos que se han producido tras cada turno");
+    System.out.print("Turbo usa Dash... ¡Falló!"); System.out.println("                    <--- Primero sale tu movimiento, luego el enemigo");
     System.out.print("La Roca usa Punch... Inflige 34 de daño a Turbo."); System.out.println("   Así puedes entender que está pasando / entender si tu ataque tuvo éxito, etc");
     sleep(1000000000L);
 
