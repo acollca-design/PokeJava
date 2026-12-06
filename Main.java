@@ -661,6 +661,44 @@ public int characterData(int indice) {
             chSpeed = 75;
             chHealth = 105;
             chEnergy = 150;
+
+        case 4:
+            chName = "Mago";
+            chLine1 = "      /\\_/\\       ";
+            chLine2 = "     / o o \\      ";
+            chLine3 = "    |   ^   |     ";
+            chLine4 = "    |  ===  |     ";
+            chLine5 = "     \\_____/      ";
+
+            chCommon1 = 4;
+            chCommon2 = 6;
+            chSpecialDamage = 4;
+
+            chDefense = 40;
+            chAttack = 90;
+            chSpeed = 65;
+            chHealth = 85;
+            chEnergy = 180;
+            break;
+
+        case 5:
+            chName = "Tiburon";
+            chLine1 = "      /\\/\\/\\      ";
+            chLine2 = "     /  o  o  \\    ";
+            chLine3 = "    |   /\\    |    ";
+            chLine4 = "     \\  \\/  /      ";
+            chLine5 = "      \\____/       ";
+
+            chCommon1 = 5;
+            chCommon2 = 1;
+            chSpecialDamage = 5;
+
+            chDefense = 85;
+            chAttack = 95;
+            chSpeed = 40;
+            chHealth = 140;
+            chEnergy = 70;
+            break;
     }
     return 0;
 }
@@ -668,7 +706,8 @@ public int characterData(int indice) {
 public int attackData(int indice){
         switch (indice) {
             case 0:
-                return 3;
+                return 6;
+            
             case 1:
                 attackName = "Punch";
                 attackDamage = 25;
@@ -689,14 +728,35 @@ public int attackData(int indice){
                 attackConsumedEnergy = 15;
                 attackPrecision = 80;
                 break;
+
+            case 4:
+                attackName = "Bola de Fuego";
+                attackDamage = 30;
+                attackConsumedEnergy = 30;
+                attackPrecision = 75;
+                break;
+
+            case 5:
+                attackName = "Mordisco";
+                attackDamage = 28;
+                attackConsumedEnergy = 22;
+                attackPrecision = 70;
+                break;
+
+            case 6:
+                attackName = "Golpe Relámpago";
+                attackDamage = 18;
+                attackConsumedEnergy = 12;
+                attackPrecision = 90;
+                break;
             
+
+
             case 99:
                 attackName = chName + " special thing";
                 attackDamage = chSpecialDamage;
                 attackConsumedEnergy = 40;
                 attackPrecision = 100;
-
-
         }
         return 0;
 }
