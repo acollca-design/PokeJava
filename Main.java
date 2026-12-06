@@ -741,6 +741,28 @@ public int objectData(int indice, boolean usar){
                     }
                 }
                 break;
+                
+            case 3:
+                objectName = "Bebida energética";
+                objectDesc = "Recupera 25 puntos de energía, 60% de que funcione";
+                if (usar){
+                    Random random = new Random();
+                    int suerte = random.nextInt(1, 6); // 1..5
+                    if (suerte <= 3){
+                        playerEnergy += 25;
+                        System.out.println("Has recuperado 25 de energía!");
+
+                        characterData(playerCh);
+                        if (playerEnergy > chEnergy) {
+                            playerEnergy = chEnergy;
+                        }
+                        return 1;
+                    } else {
+                        System.out.println("Te ha dado un parraque... pero sobrevives");
+                        return 0;
+                    }
+                }
+                break;
 
         }
         return 0;
