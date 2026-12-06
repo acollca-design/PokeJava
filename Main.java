@@ -10,9 +10,9 @@
  * 
  * 1. ¿De qué va el juego?
  * PokeJava es un juego de combates por turnos en consola inspirado en Pokémon.
- * El jugador elige entre 5 personajes con arte ASCII y estadísticas propias
- * para enfrentarse a un rival aleatorio gestionado por la IA en modo Clásico
- * (un combate) o Infinito (rondas consecutivas hasta caer derrotado).
+ * El jugador elige entre 5 personajes con estadísticas propias
+ * para enfrentarse a un rival aleatorio gestionado por la IA (muchos IF) 
+ * en modo Clásico (un combate) o Infinito (rondas consecutivas hasta caer derrotado).
  * 
  * 2. ¿Cómo es una partida? ¿Qué decide el jugador?
  * Tras decidir si quiere ver el tutorial, el jugador escoge el modo de juego
@@ -24,21 +24,18 @@
  * Tras el turno del jugador ataca la IA y ambos regeneran 20 de energía.
  * 
  * 3. ¿Qué datos se piden al usuario? Tipos y valores no válidos:
- *   - Texto (String): confirmación del tutorial (S/N), avanzar tras tutorial
- *     y repetir partida (S/N). No válidos: cualquier letra distinta de S o N.
- *   - Enteros (int): modo de juego (1-2), personaje (1-5), acción en combate
- *     (1-3), ataque (1-3) y objeto (1-3). No válidos: números enteros fuera
- *     del rango permitido en cada menú (validados mediante bucle while).
- *   - Decimales: no se solicitan decimales al usuario.
+ *   - Texto (String): se pide si el jugador conoce el juego (S/N), colocar N hará
+ *     que se muestre el tutorial, cualquier otro símbolo hará que no se muestre
+ *   - Enteros (int): la funcón scanNum() contiene una lógica genérica para evitar que el usuario
+ *     instroduzca valores fuera de los límites
+ *   - Decimales: no se solicitan decimales
  * 
  * 4. ¿Cómo se gana y cómo se pierde?
  *   - Se gana: reduciendo la vida (enemyHealth) o la energía (enemyEnergy) del
- *     rival a 0 o menos mientras el jugador sigue con vida y energía. En modo
- *     Infinito permite avanzar a la siguiente ronda curando mitad de vida y
- *     20 puntos de energía.
+ *     rival a 0 o menos mientras el jugador sigue con vida y energía.
  *   - Se pierde: si la vida (playerHealth) o la energía (playerEnergy) del
  *     jugador llegan a 0 o menos.
- *   - Empate: si ambos caen a 0 en el mismo turno (muerte súbita / infarto).
+ *   - Empate: si ambos caen a 0 en el mismo turno (muerte súbita).
  * 
  * 5. ¿Cómo y dónde incluimos los requisitos? (9 de 10 cumplidos):
  *   - Texto + .equals() (Req. 2): en main() para el tutorial y volver a jugar.
