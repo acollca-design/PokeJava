@@ -225,6 +225,7 @@ public void enemyAI() {
             if (enemyHealth < chHealth * 0.35) {
                 // Tengo bastante energía?
                 if (chEnergy >= 20){
+                    // Ataco con algo
                     int randomL = random.nextInt(1, 2);
                     int ataqueId = (randomL == 1) ? chCommon1 : chCommon2;
                     doAttack(ataqueId, 2);
@@ -233,13 +234,15 @@ public void enemyAI() {
                     // usar objeto
                 }
             } else {
+                // Voy bien de energía?
                 if (chEnergy >= 20){
+                    // Ataco con algo
                     int randomL = random.nextInt(1, 2);
                     int ataqueId = (randomL == 1) ? chCommon1 : chCommon2;
                     doAttack(ataqueId, 2);
                 } else {
-                    // descansar / recuperar energía 
-                    // (no sé si no hacer nada o con objeto)
+                    // Descanso
+                    enemyEnergy += 10;
                 }
             }
         }
