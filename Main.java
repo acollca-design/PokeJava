@@ -247,8 +247,7 @@ public void enemyAI() {
                     int ataqueId = (randomL == 1) ? chCommon1 : chCommon2;
                     doAttack(ataqueId, 2);
                 } else {
-                    // int randomL = random.nextInt(1, 2);
-                    // usar objeto
+                    objectData(3, true, 2);
                 }
             } else {
                 // Voy bien de energía?
@@ -341,10 +340,10 @@ public void combatController(){
                 break;
             case 2: // Objetos
                 showObjectsMenu(); // Mostrar menú de objetos
-                int opcionObjeto = scanNum(objectData(0, false), 1);
+                int opcionObjeto = scanNum(objectData(0, false, 1), 1);
                 clean();
                 System.out.print("TÚ: ");
-                objectData(opcionObjeto, true);
+                objectData(opcionObjeto, true, 1);
                 break;
             case 3: // NADA
                 clean();
@@ -484,8 +483,8 @@ public int showAttackMenu(int idCh) {
 }
 
 public void showObjectsMenu() {
-    for (int i = 1; i < objectData(0, false); i++){
-        objectData(i, false);
+    for (int i = 1; i <= objectData(0, false, 1); i++){
+        objectData(i, false,1);
         System.out.println(i + ". " + objectName);
         System.out.println(objectDesc);
     }
@@ -768,76 +767,98 @@ public int attackData(int indice){
         return 0;
 }
 
-public int objectData(int indice, boolean usar){
-        switch (indice) {
-            case 0:
-                return 3;
-            case 1:
-                objectName = "Pocion Mini";
-                objectDesc = "Cura 10 puntos de vida, 50% de que funcione";
-                if (usar){
-                    Random random = new Random();
-                    int suerte = random.nextInt(1, 4 +1);
-                    if (suerte == 2 || suerte == 4){
-                        playerHealth += 10;
-                        System.out.println("Has recuperado 10 de vida!");
+public int objectData(int indice, boolean usar, int type){
+    int actionHealth = 0;
+    int actionMaxHealth = 0;
+    int actionEnergy = 0;
+    int actionMaxEnergy = 0;
 
-                        characterData(playerCh);
-                        if (playerHealth > chHealth) {
-                            playerHealth = chHealth;
-                        }
-                        return 1;
-                    } else {
-                        System.out.println("Skill issue");
-                        return 0;
+    if (type == 1){ // Player
+        characterData(playerCh);
+        actionHealth = playerHealth;
+        actionMaxHealth = chHealth;
+        actionEnergy = playerEnergy;
+        actionMaxEnergy = chEnergy;
+    }
+    else if (type == 2) { // AI
+        characterData(enemyCh);
+        actionHealth = enemyHealth;
+        actionMaxHealth = chHealth;
+        actionEnergy = enemyEnergy;
+        actionMaxEnergy = chEnergy;
+    }
+    else {}
+
+    
+    switch (indice) {
+        case 0:
+            return 3;
+        case 1:
+            objectName = "Pocion Mini";
+            objectDesc = "Cura 10 puntos de vida, 50% de que funcione";
+            if (usar){
+                Random random = new Random();
+                int suerte = random.nextInt(1, 4 +1);
+                if (suerte == 2 || suerte == 4){
+                    actionHealth += 10;
+                    System.out.println("Has recuperado 10 de vida!");
+
+                    characterData(playerCh);
+                    if (actionHealth > actionMaxHealth) {
+                        actionHealth = actionMaxHealth;
                     }
+                    return 1;
+                } else {
+                    System.out.println("Skill issue");
+                    return 0;
                 }
-                break;
+            }
+            break;
 
-            case 2:
-                objectName = "Pocion Max";
-                objectDesc = "Cura 30 puntos de vida, 25% de que funcione";
-                if (usar){
-                    Random random = new Random();
-                    int suerte = random.nextInt(1, 4 +1);
-                    if (suerte == 4){
-                        playerHealth += 30;
-                        System.out.println("Has recuperado 30 de vida!");
+        case 2:
+            objectName = "Pocion Max";
+            objectDesc = "Cura 30 puntos de vida, 25% de que funcione";
+            if (usar){
+                Random random = new Random();
+                int suerte = random.nextInt(1, 4 +1);
+                if (suerte == 4){
+                    actionHealth += 30;
+                    System.out.println("Has recuperado 30 de vida!");
 
-                        characterData(playerCh);
-                        if (playerHealth > chHealth) {
-                            playerHealth = chHealth;
-                        }
-                        return 1;
-                    } else {
-                        System.out.println("Skill issue");
-                        return 0;
+                    characterData(playerCh);
+                    if (actionHealth > actionMaxHealth) {
+                        actionHealth = actionMaxHealth;
                     }
+                    return 1;
+                } else {
+                    System.out.println("Skill issue");
+                    return 0;
                 }
-                break;
-                
-            case 3:
-                objectName = "Bebida energética";
-                objectDesc = "Recupera 25 puntos de energía, 60% de que funcione";
-                if (usar){
-                    Random random = new Random();
-                    int suerte = random.nextInt(1, 6); // 1..5
-                    if (suerte <= 3){
-                        playerEnergy += 25;
-                        System.out.println("Has recuperado 25 de energía!");
+            }
+            break;
+            
+        case 3:
+            objectName = "Bebida energética";
+            objectDesc = "Recupera 25 puntos de energía, 60% de que funcione";
+            if (usar){
+                Random random = new Random();
+                int suerte = random.nextInt(1, 5 +1);
+                if (suerte <= 3){
+                    actionEnergy += 25;
+                    System.out.println("Has recuperado 25 de energía!");
 
-                        characterData(playerCh);
-                        if (playerEnergy > chEnergy) {
-                            playerEnergy = chEnergy;
-                        }
-                        return 1;
-                    } else {
-                        System.out.println("Te ha dado un parraque... pero sobrevives");
-                        return 0;
+                    characterData(playerCh);
+                    if (actionEnergy > actionMaxEnergy) {
+                        actionEnergy = actionMaxEnergy;
                     }
+                    return 1;
+                } else {
+                    System.out.println("Te ha dado un parraque... pero sobrevives");
+                    return 0;
                 }
-                break;
+            }
+            break;
 
-        }
-        return 0;
+    }
+    return 0;
 }
