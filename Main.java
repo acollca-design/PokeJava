@@ -547,7 +547,7 @@ public int showCombatScreen(){
     System.out.println();
     System.out.print("----------  "); System.out.print("   "); System.out.print("----------  "); System.out.print("   "); System.out.print("------------  ");
 
-    System.out.print("--> "); int opcion = scanNum(3,0);
+    System.out.print("--> "); int opcion = scanNum(3,1);
     System.out.println();
     return opcion;
 }
