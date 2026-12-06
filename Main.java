@@ -5,6 +5,12 @@ import java.util.Random;
 
 
 // Datos de partida
+    int gamePlayedRounds = 0;
+    boolean gameEnemyCritical = false;
+    boolean gamePlayerCritical = false;
+    boolean gamePlayerArchievement = false;
+
+// Datos de jugadores
 int playerCh = -1;
     int playerHealth = -1;
     int playerEnergy = -1;
@@ -319,6 +325,7 @@ public void combatController(){
 
         enemyEnergy += 20;
         playerEnergy += 20;
+        gamePlayedRounds++;
 
 
         // Secutity checks / death - end conditions
@@ -330,6 +337,7 @@ public void combatController(){
         else if (enemyEnergy <= 0) {
             System.out.println("Al enemigo le dio un infarto");
             end = true;
+            gamePlayerArchievement = true;
         }
         else if (playerEnergy <= 0) {
             System.out.println("Te dio un infarto");
@@ -344,6 +352,7 @@ public void combatController(){
         else if (enemyHealth <= 0) {
             System.out.println("Al enemigo le dio un infarto");
             end = true;
+            gamePlayerArchievement = true;
         }
         else if (playerHealth <= 0) {
             System.out.println("Te dio un infarto");
@@ -363,7 +372,7 @@ public int showCombatScreen(){
     lifeBars(chHealth, enemyHealth, "■"); System.out.print(" "); System.out.println(enemyHealth + " / " + chHealth);
     lifeBars(chEnergy, enemyEnergy, "*"); System.out.print(" "); System.out.println(enemyEnergy + " / " + chEnergy);
     
-    if (enemyHealth < 20 || enemyEnergy < 20) {deform();}
+    if (enemyHealth < 20 || enemyEnergy < 20) {deform(); gameEnemyCritical = true;}
     System.out.println(chLine1);
     System.out.println(chLine2);
     System.out.println(chLine3);
@@ -377,7 +386,7 @@ public int showCombatScreen(){
     lifeBars(chHealth, playerHealth, "■"); System.out.print(" "); System.out.println(playerHealth + " / " + chHealth);
     lifeBars(chEnergy, playerEnergy, "*"); System.out.print(" "); System.out.println(playerEnergy + " / " + chEnergy);
 
-    if (playerHealth < 20 || playerEnergy < 20) {deform();}
+    if (playerHealth < 20 || playerEnergy < 20) {deform(); gamePlayerCritical = true;}
     System.out.println(chLine1);
     System.out.println(chLine2);
     System.out.println(chLine3);
@@ -451,7 +460,47 @@ public void showObjectsMenu() {
 public void endOfTheRoad(){
     System.out.println();
     System.out.println("=== THE END. ===");
-    System.out.println("It has been a good run"); // Actually not, i have to change this tomorrow so it checks the game stats
+
+    if ((enemyEnergy <= 0 && playerEnergy <= 0) || (enemyHealth <= 0 && playerHealth <= 0)) {
+        System.out.println("Los dos disteis lo mejor de vosotros");
+    }
+    else if (enemyEnergy <= 0 || enemyHealth <= 0) {
+        characterData(enemyCh);
+        System.out.println("Quién lo habría dicho, le diste de bien a " + chName);
+    }
+    else if (playerEnergy <= 0 || playerHealth <= 0) {
+        System.out.println("Ha sido duro, has dado lo mejor de tí");
+    }
+    sleep(5000000000L);
+
+    if (gamePlayedRounds < 10) {
+        System.out.println("Más rápido que el rayo");
+    }
+    else {
+        System.out.println("Esta partida ha sido fruto de tu esfuerzo");
+    }
+    sleep(5000000000L);
+
+    if (gamePlayerCritical && !(playerEnergy <= 0 || playerHealth <= 0)) {
+        System.out.println("Te faltó poco para morder el polvo");
+    } 
+    else if (!(playerEnergy <= 0 || playerHealth <= 0)){
+        System.out.println("Ni te despeinaste tio");
+    }
+    else {
+        
+    }
+    sleep(5000000000L);
+
+    if (gameEnemyCritical && !(playerEnergy <= 0 || playerHealth <= 0)) {
+        System.out.println("No diste ninguna piedad a tu enemigo");
+    }
+    else if (!gameEnemyCritical && !(playerEnergy <= 0 || playerHealth <= 0)) {
+        System.out.println("Nadie se esperaba esto");
+    }
+    sleep(5000000000L);
+
+    System.out.println("It has been a good run. GG");
 }
 
 
@@ -461,12 +510,15 @@ public void endOfTheRoad(){
 // (almacenan a los personajes, logos, ataques, etc. No tienen lógica)
 
 public void mainLogo() {
+    gamePlayerArchievement = true;
+    if (gamePlayerArchievement) {for(int i = 0; i < 22; i++){System.out.print("\u2605" + "  ");} System.out.println();}
     System.out.println("██████╗  ██████╗ ██╗  ██╗███████╗     ██╗ █████╗ ██╗   ██╗ █████╗ ");
     System.out.println("██╔══██╗██╔═══██╗██║ ██╔╝██╔════╝     ██║██╔══██╗██║   ██║██╔══██╗");
     System.out.println("██████╔╝██║   ██║█████╔╝ █████╗       ██║███████║██║   ██║███████║");
     System.out.println("██╔═══╝ ██║   ██║██╔═██╗ ██╔══╝  ██   ██║██╔══██║╚██╗ ██╔╝██╔══██║");
     System.out.println("██║     ╚██████╔╝██║  ██╗███████╗╚█████╔╝██║  ██║ ╚████╔╝ ██║  ██║");
     System.out.println("╚═╝      ╚═════╝ ╚═╝  ╚═╝╚══════╝ ╚════╝ ╚═╝  ╚═╝  ╚═══╝  ╚═╝  ╚═╝");
+    if (gamePlayerArchievement) {System.out.print(" "); for(int i = 0; i < 21; i++){System.out.print("\u2605" + "  ");} System.out.println();}
     System.out.println();
     sleep(10000000000L);
 }
