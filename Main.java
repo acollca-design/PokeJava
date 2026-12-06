@@ -139,6 +139,8 @@ public static void main(String[] args) {
     
 
     do {
+        // Bucle principal, introduce al usuario al modo de juego preferido 
+        // y gestiona el volver a jugar si el usuario pierde
         gamePlayedRounds = 0;
         gameEnemyCritical = false;
         gamePlayerCritical = false;
@@ -234,6 +236,10 @@ public static void clean(){
 
 
 public static void doAttack(int id, int tipo) {
+    // Se encarga de la gestión de los parametros a la hora de realizar ataques
+    // Las otras funciones solicitan datos y pasan a doAttack que ataque se realiza
+    // Entonces doAttack calcula el ataque
+    // Usa id del ataque y tipo para indicar quien ataca a quién
     Random rand = new Random();
 
     int idAtacante;
@@ -410,6 +416,8 @@ public static void startGame() {
 
 
 public static void enemyCharacter() {
+    // Selección aleatoria del enemigo
+    // A VECES NO PARECE TAN ALEATORIA
     enemyCh = random.nextInt(1, characterData(0) +1);
     sleep(1000000000L);
     characterData(enemyCh);
@@ -417,6 +425,8 @@ public static void enemyCharacter() {
 }
 
 public static void preBattle(){
+    // Control de parámetros anterior a empezar el combate
+    // Y enseña la pantalla principal del combate (podrían ser dos funciones, pero prefencia personal)
     characterData(enemyCh); 
         enemyHealth = chHealth; 
         enemyEnergy = 40;
@@ -446,7 +456,7 @@ public static void preBattle(){
 }
 
 public static void combatController(){
-
+    // Gestión de turnos y llamada de funciones dentro del combate
     boolean end = false;
     do {
         // Time to play
@@ -551,7 +561,7 @@ public static boolean checkDeaths() {
 }
 
 public static int showCombatScreen(){
-
+    // Pantalla principal del combate
     if (gameInfiniteMode){
         System.out.println("=== PokeJava Infinite Mode ===");
         System.out.println("---> R O N D A  " + (gameInfiniteWins + 1));
@@ -650,6 +660,7 @@ public static void showObjectsMenu() {
 }
 
 public static void endOfTheRoad(){
+    // Créditos finales
     System.out.println();
     System.out.println("=== THE END. ===");
     if (gameInfiniteMode) {System.out.println("Infinite Mode");}
@@ -704,7 +715,7 @@ public static void endOfTheRoad(){
 }
 
 public static void showExplanation() {
-    
+    // El tutorial xd
     System.out.println("Vale, iremos rápido porque esto es aburrido -__-");
 
     System.out.println("Estas son las secciones que verás al jugar o_L");
@@ -768,6 +779,10 @@ public static void mainLogo() {
     System.out.println();
     sleep(10000000000L);
 }
+
+// Lo siguiente son las listas de datos del juego
+// characterData y attackData solo tiene los datos de personajes
+// objectData medio maneja la lógica de los objetos, como cada uno es distinto no es tan generalizable como con los personajes
 
 public static int characterData(int indice) {
     switch (indice) {
