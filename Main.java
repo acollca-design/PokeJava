@@ -207,7 +207,7 @@ public void sleep(long total) {
 public int scanNum(int max, int min) {
     int input = scan.nextInt();
     while (input < min || input > max) {
-        System.out.print("Esa opción no existe. Elige 1, 2 o 3: ");
+        System.out.print("Esa opción no existe. Elige un número del " + min + " al " + max);
         input = scan.nextInt();
     }
     //scan.close();
