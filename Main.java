@@ -54,7 +54,7 @@ void main(String[] args) {
     startGame(); // solicitar personaje
     enemyCharacter(); // escoger el personaje rival
     preBattle(); // enseñar la intro del combate
-    combateChecks(); // bucle principal de la partida
+    combatController(); // bucle principal de la partida
         // combate(), enemyAI()...
     endOfTheRoad();
 }
@@ -274,7 +274,7 @@ public void preBattle(){
     clean();
 }
 
-public void combateChecks(){
+public void combatController(){
     boolean end = false;
     do {
         // Time to play
