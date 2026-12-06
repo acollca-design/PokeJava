@@ -441,78 +441,105 @@ public static void preBattle(){
 }
 
 public static void combatController(){
+
     boolean end = false;
     do {
         // Time to play
+        characterData(playerCh);
+        int playerSpeed = chSpeed;
+        characterData(enemyCh);
+        int enemySpeed = chSpeed;
 
-        // Player turn
-        int player = showCombatScreen();
-        switch (player) { // Acciones del usuario
-            case 0:
-                break;
-            case 1: // Ataque
-                int ataqueId = showAttackMenu(playerCh); // Mostrar menú de ataques
-                clean();
-                System.out.print("TÚ: ");
-                doAttack(ataqueId, 1);
-                break;
-            case 2: // Objetos
-                showObjectsMenu(); // Mostrar menú de objetos
-                int opcionObjeto = scanNum(objectData(0, false, 1), 1);
-                clean();
-                System.out.print("TÚ: ");
-                objectData(opcionObjeto, true, 1);
-                break;
-            case 3: // NADA
-                clean();
-                System.out.print("TÚ: ");
-                doRest(1);
-                break;
+        if (enemySpeed < playerSpeed) {
+            playerActions(); if (checkDeaths()) { end = true; break;}
+            enemyAI(); if (checkDeaths()) { end = true; break;}
+
+        } else if (enemySpeed > playerSpeed) {
+            enemyAI(); if (checkDeaths()) { end = true; break;}
+            playerActions(); if (checkDeaths()) { end = true; break;}
+
+        } else {
+            Random random = new Random();
+            switch (random.nextInt(1,3)) {
+                case 1:
+                    playerActions(); if (checkDeaths()) { end = true; break;}
+                    enemyAI(); if (checkDeaths()) { end = true; break;}
+                    break;
+
+                case 2:
+                    enemyAI(); if (checkDeaths()) { end = true; break;}
+                    playerActions(); if (checkDeaths()) { end = true; break;}
+                    break;
+
+            }
         }
 
-        // AI turn
-        enemyAI();
-
-
-        enemyEnergy += 20;
-        playerEnergy += 20;
-        gamePlayedRounds++;
-
-
-        // Secutity checks / death - end conditions
-        // Muerte por energía
-        if (enemyEnergy <= 0 && playerEnergy <= 0){
-            System.out.println("Os dio un infarto");
-            end = true;
-        }
-        else if (enemyEnergy <= 0) {
-            System.out.println("Al enemigo le dio un infarto");
-            end = true;
-            gamePlayerArchievement = true;
-        }
-        else if (playerEnergy <= 0) {
-            System.out.println("Te dio un infarto...");
-            end = true;
-        }
-
-        // Muerte por vida
-        if (enemyHealth <= 0 && playerHealth <= 0){
-            System.out.println("Muerte subita");
-            end = true;
-        }
-        else if (enemyHealth <= 0) {
-            System.out.println("El enemigo no aguantó eso");
-            end = true;
-            gamePlayerArchievement = true;
-        }
-        else if (playerHealth <= 0) {
-            System.out.println("No aguantaste ese golpe...");
-            end = true;
+        if (!end) {
+            enemyEnergy += 20;
+            playerEnergy += 20;
+            gamePlayedRounds++;
         }
 
     } while (!end);
+}
 
+public static void playerActions() {
+    int player = showCombatScreen();
+    switch (player) { // Acciones del usuario
+        case 0:
+            break;
+        case 1: // Ataque
+            int ataqueId = showAttackMenu(playerCh); // Mostrar menú de ataques
+            clean();
+            System.out.print("TÚ: ");
+            doAttack(ataqueId, 1);
+            break;
+        case 2: // Objetos
+            showObjectsMenu(); // Mostrar menú de objetos
+            int opcionObjeto = scanNum(objectData(0, false, 1), 1);
+            clean();
+            System.out.print("TÚ: ");
+            objectData(opcionObjeto, true, 1);
+            break;
+        case 3: // NADA
+            clean();
+            System.out.print("TÚ: ");
+            doRest(1);
+            break;
+    }
+}
 
+public static boolean checkDeaths() {
+    // Muerte por energía
+    if (enemyEnergy <= 0 && playerEnergy <= 0){
+        System.out.println("Os dio un infarto");
+        return true;
+    }
+    else if (enemyEnergy <= 0) {
+        System.out.println("Al enemigo le dio un infarto");
+        gamePlayerArchievement = true;
+        return true;
+    }
+    else if (playerEnergy <= 0) {
+        System.out.println("Te dio un infarto...");
+        return true;
+    }
+
+    // Muerte por vida
+    if (enemyHealth <= 0 && playerHealth <= 0){
+        System.out.println("Muerte subita");
+        return true;
+    }
+    else if (enemyHealth <= 0) {
+        System.out.println("El enemigo no aguantó eso");
+        gamePlayerArchievement = true;
+        return true;
+    }
+    else if (playerHealth <= 0) {
+        System.out.println("No aguantaste ese golpe...");
+        return true;
+    }
+    return false;
 }
 
 public static int showCombatScreen(){
