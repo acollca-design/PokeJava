@@ -58,6 +58,18 @@ String objectName = "";
 void main(String[] args) {
     Scanner scan = new Scanner(System.in);
     boolean loop = false;
+    boolean tutorial = false;
+
+    mainLogo();
+    System.out.println("Wenas, sabes jugar? (S/N)  ");
+    tutorial = (scan.next().toLowerCase().equals("s")) ? false:true;
+    if (tutorial){
+        showExplanation();
+    } else {
+        System.out.println("Cool, then lets just start");
+    }
+    sleep(100000000L);
+    clean();
 
     do {
         mainLogo(); // logo juego
@@ -503,6 +515,52 @@ public void endOfTheRoad(){
     System.out.println("It has been a good run. GG");
 }
 
+public void showExplanation() {
+    
+    System.out.println("Vale, iremos rápido porque esto es aburrido -__-");
+
+    System.out.println("Estas son las secciones que verás al jugar o_L");
+    sleep(1000000000L);
+
+    System.out.print("Turbo usa Dash... ¡Falló!"); System.out.println("                    <--- Esto son los movimientos que se han producido tras cada turno");
+    System.out.print("La Roca usa Punch... Inflige 34 de daño a Turbo."); System.out.println("   Así puedes entender que está pasando / entender si tu ataque tuvo éxito, etc");
+    sleep(1000000000L);
+
+
+    System.out.println("Este, es el campo de batalla Q_Q");
+
+    System.out.println("========================================");
+    System.out.print  ("RIVAL: La Roca"); System.out.println("   <---  Este, es tu enemigo, cárgatelo. FQA: No quieres? bueno cierra el juego entonces"); sleep(10000000L);
+    System.out.print  ("[■■■■■■■■■■] 130 / 130"); System.out.println("   <---  La barra de vida, si llega a 0, mueres"); sleep(10000000L);
+    System.out.print  ("[*******---] 32 / 50"); System.out.println("   <---  La barra de energía, si llega a 0, mueres también xd"); sleep(10000000L);
+    System.out.println("    .---.__      ");
+    System.out.println("  /  (O) (O)\\    ");
+    System.out.print  (" |    .---.  |   "); System.out.println("         <---  Este es tu enemigo, tienes que odiarle con toda tu alma ");
+    System.out.print  ("  \\  '-----' /   "); System.out.println("              Total no existe, no te puede denunciar :D "); 
+    System.out.println("   '-------'     "); sleep(10000000L);
+    System.out.println("----------------------------------------");
+    System.out.println("TÚ: Turbo");
+    System.out.println("[■■■■■■■■---] 71 / 105");
+    System.out.println("[*******---] 95 / 150");
+    System.out.println("    _______       ");
+    System.out.print  ("  //  ||\\ \\       "); System.out.println("         <---  Aquí estaría tu personaje ");
+    System.out.print  (" _//__||_\\ \\___   "); System.out.println("               Aparecerá lo que tú selecciones ");
+    System.out.println(" )  _          )  ");
+    System.out.println(" '-(_)------(_)-' ");
+    System.out.println("========================================");
+    sleep(10000000000L);
+
+
+    System.out.print("1. Atacar   | 2. Objeto   | 3. No hacer nada  "); System.out.println("    <---  Barra de acciones, cosa tuya el que hacer ");
+    System.out.print("----------     ----------     ------------  --> "); System.out.println("        FQA: que hace cada uno? Pues lo que dice ahí papu :V");
+    sleep(20000000000L);
+
+    System.out.println("Estás listo...");
+    System.out.println("(PD: literalmente pon cualquier cosa y dale al enter)");
+    Scanner scan = new Scanner(System.in);
+    scan.next();
+}
+
 
 
 // ============================
@@ -510,7 +568,6 @@ public void endOfTheRoad(){
 // (almacenan a los personajes, logos, ataques, etc. No tienen lógica)
 
 public void mainLogo() {
-    gamePlayerArchievement = true;
     if (gamePlayerArchievement) {for(int i = 0; i < 22; i++){System.out.print("\u2605" + "  ");} System.out.println();}
     System.out.println("██████╗  ██████╗ ██╗  ██╗███████╗     ██╗ █████╗ ██╗   ██╗ █████╗ ");
     System.out.println("██╔══██╗██╔═══██╗██║ ██╔╝██╔════╝     ██║██╔══██╗██║   ██║██╔══██╗");
