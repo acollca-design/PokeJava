@@ -669,11 +669,11 @@ public int characterData(int indice) {
 
         case 4:
             chName = "Mago";
-            chLine1 = "       /\\         ";
-            chLine2 = "      /  \\        ";
-            chLine3 = "     /____\\       ";
-            chLine4 = "    ( o  o )      ";
-            chLine5 = "    /| == |\\      ";
+            chLine1 = "       /\\       * ";
+            chLine2 = "      /  \\      | ";
+            chLine3 = "     /____\\    | ";
+            chLine4 = "    ( o  o )    | ";
+            chLine5 = "    /| == |\\___/  ";
 
             chCommon1 = 4;
             chCommon2 = 6;
