@@ -606,7 +606,7 @@ public void mainLogo() {
 public int characterData(int indice) {
     switch (indice) {
         case 0: // Hace como un lenght
-            return 3;
+            return 6;
         case 1:
             chName = "La Roca";
             chLine1 = "    .---.__      ";
