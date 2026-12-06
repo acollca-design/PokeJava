@@ -138,6 +138,11 @@ public static void main(String[] args) {
     
 
     do {
+        gamePlayedRounds = 0;
+        gameEnemyCritical = false;
+        gamePlayerCritical = false;
+        gameInfiniteWins = 0;
+
         mainLogo();
         System.out.println("=== Modo de juego ===");
         System.out.print("1 --> Clasico"); System.out.println(" | un combate");
@@ -476,7 +481,11 @@ public static void combatController(){
 
         if (!end) {
             enemyEnergy += 20;
+            characterData(enemyCh);
+            if (chEnergy < enemyEnergy) {enemyEnergy = chEnergy;}
             playerEnergy += 20;
+            characterData(playerCh);
+            if (chEnergy < playerEnergy) {playerEnergy = chEnergy;}
             gamePlayedRounds++;
         }
 
