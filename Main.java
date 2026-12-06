@@ -661,6 +661,7 @@ public int characterData(int indice) {
             chSpeed = 75;
             chHealth = 105;
             chEnergy = 150;
+            break;
 
         case 4:
             chName = "Mago";
