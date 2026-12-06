@@ -1,4 +1,62 @@
 // PokeJava (nintendo no me demandes)
+
+/*
+ * ============================================================================
+ * PROYECTO: POKEJAVA (Aventura / Torneo de combates en texto)
+ * AUTORES: Aaron Coll y Christian Vico
+ * ============================================================================
+ * 
+ * PLANIFICACIÓN (PASO 1):
+ * 
+ * 1. ¿De qué va el juego?
+ * PokeJava es un juego de combates por turnos en consola inspirado en Pokémon.
+ * El jugador elige entre 5 personajes con arte ASCII y estadísticas propias
+ * para enfrentarse a un rival aleatorio gestionado por la IA en modo Clásico
+ * (un combate) o Infinito (rondas consecutivas hasta caer derrotado).
+ * 
+ * 2. ¿Cómo es una partida? ¿Qué decide el jugador?
+ * Tras decidir si quiere ver el tutorial, el jugador escoge el modo de juego
+ * (Clásico o Infinito) y selecciona su personaje. En cada turno del combate
+ * consulta las barras de vida y energía y decide entre tres acciones:
+ *   - Atacar: elegir entre 2 ataques comunes o su ataque especial.
+ *   - Objeto: usar pociones de vida o bebida energética (con % de acierto).
+ *   - No hacer nada: descansar para recuperar 15 puntos extra de energía.
+ * Tras el turno del jugador ataca la IA y ambos regeneran 20 de energía.
+ * 
+ * 3. ¿Qué datos se piden al usuario? Tipos y valores no válidos:
+ *   - Texto (String): confirmación del tutorial (S/N), avanzar tras tutorial
+ *     y repetir partida (S/N). No válidos: cualquier letra distinta de S o N.
+ *   - Enteros (int): modo de juego (1-2), personaje (1-5), acción en combate
+ *     (1-3), ataque (1-3) y objeto (1-3). No válidos: números enteros fuera
+ *     del rango permitido en cada menú (validados mediante bucle while).
+ *   - Decimales: no se solicitan decimales al usuario.
+ * 
+ * 4. ¿Cómo se gana y cómo se pierde?
+ *   - Se gana: reduciendo la vida (enemyHealth) o la energía (enemyEnergy) del
+ *     rival a 0 o menos mientras el jugador sigue con vida y energía. En modo
+ *     Infinito permite avanzar a la siguiente ronda curando mitad de vida y
+ *     20 puntos de energía.
+ *   - Se pierde: si la vida (playerHealth) o la energía (playerEnergy) del
+ *     jugador llegan a 0 o menos.
+ *   - Empate: si ambos caen a 0 en el mismo turno (muerte súbita / infarto).
+ * 
+ * 5. ¿Cómo y dónde incluimos los requisitos? (9 de 10 cumplidos):
+ *   - Texto + .equals() (Req. 2): en main() para el tutorial y volver a jugar.
+ *   - Validación (Req. 3): función scanNum(max, min) con bucle while.
+ *   - switch (Req. 4): en main(), combatController(), showAttackMenu() y datos.
+ *   - if / else if / else >= 3 ramas (Req. 5): en combatController() y doRest().
+ *   - Operadores && y || (Req. 6): en combatController(), scanNum() y main().
+ *   - if anidado (Req. 7): en enemyAI() y objectData().
+ *   - Bucles for y while / do-while (Req. 8): for en startGame() y mainLogo();
+ *     while en scanNum() y lifeBars(); do-while en main() y combatController().
+ *   - 4+ funciones propias con parámetros y return (Req. 9): scanNum(),
+ *     showAttackMenu(), characterData(), doAttack(), lifeBars(), etc.
+ *   - Random (Req. 10): en doAttack() (precisión y crítico), enemyCharacter()
+ *     y objectData() (probabilidad de éxito de los objetos).
+ * ============================================================================
+ */
+
+
 import java.util.Scanner;
 import java.util.Random;
 Scanner scan = new Scanner(System.in);
