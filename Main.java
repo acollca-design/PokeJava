@@ -63,6 +63,7 @@ public class Main {
 // === Datos globales ===
 
 static Scanner scan = new Scanner(System.in);
+static Random random = new Random();
 
 // Datos de partida
     static int gamePlayedRounds = 0;
@@ -332,7 +333,6 @@ public static void enemyAI() {
     // https://i.redd.it/0qd13jgn1zb91.jpg
     characterData(enemyCh);
     System.out.print("RIVAL: ");
-    Random random = new Random();
 
     // Tiene el jugador poca vida?
     if (playerHealth <= 20){
@@ -409,7 +409,6 @@ public static void startGame() {
 
 
 public static void enemyCharacter() {
-    Random random = new Random();
     enemyCh = random.nextInt(1, characterData(0) +1);
     sleep(1000000000L);
     characterData(enemyCh);
@@ -464,7 +463,6 @@ public static void combatController(){
             playerActions(); if (checkDeaths()) { end = true; break;}
 
         } else {
-            Random random = new Random();
             switch (random.nextInt(1,3)) {
                 case 1:
                     playerActions(); if (checkDeaths()) { end = true; break;}
@@ -991,7 +989,7 @@ public static int objectData(int indice, boolean usar, int type){
             objectName = "Pocion Mini";
             objectDesc = "Cura 20 puntos de vida, 75% de que funcione";
             if (usar){
-                Random random = new Random();
+                
                 int suerte = random.nextInt(1, 4 +1);
                 if (suerte <= 3){
                     actionHealth += 20;
@@ -1012,7 +1010,6 @@ public static int objectData(int indice, boolean usar, int type){
             objectName = "Pocion Max";
             objectDesc = "Cura 45 puntos de vida, 40% de que funcione";
             if (usar){
-                Random random = new Random();
                 int suerte = random.nextInt(1, 5 +1);
                 if (suerte <= 2){
                     actionHealth += 45;
@@ -1033,7 +1030,6 @@ public static int objectData(int indice, boolean usar, int type){
             objectName = "Bebida energética";
             objectDesc = "Recupera 40 puntos de energía, 60% de que funcione";
             if (usar){
-                Random random = new Random();
                 int suerte = random.nextInt(1, 5 +1);
                 if (suerte <= 3){
                     actionEnergy += 40;
