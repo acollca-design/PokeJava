@@ -206,12 +206,12 @@ public void doRest(int type){
     if (type == 1) {
         playerEnergy += 10;
         characterData(playerCh);
-        System.out.println("Se ha tomado un descanso." + chName + " recupera 10 puntos extra de energía.");
+        System.out.println("Se ha tomado un descanso. " + chName + " recupera 10 puntos extra de energía.");
     }
     else if (type == 2) {
         enemyEnergy += 10;
         characterData(enemyCh);
-        System.out.println("Se ha tomado un descanso." + chName + " recupera 10 puntos extra de energía.");
+        System.out.println("Se ha tomado un descanso. " + chName + " recupera 10 puntos extra de energía.");
     } 
     else {
 
@@ -226,7 +226,7 @@ public void enemyAI() {
     int character = enemyCh; */
 
     characterData(enemyCh);
-
+    System.out.print("RIVAL: ");
     Random random = new Random();
 
     // Tiene el jugador poca vida?
@@ -335,16 +335,19 @@ public void combatController(){
             case 1: // Ataque
                 int ataqueId = showAttackMenu(playerCh); // Mostrar menú de ataques
                 clean();
+                System.out.print("TÚ: ");
                 doAttack(ataqueId, 1);
                 break;
             case 2: // Objetos
                 showObjectsMenu(); // Mostrar menú de objetos
                 int opcionObjeto = scanNum(objectData(0, false), 1);
                 clean();
+                System.out.print("TÚ: ");
                 objectData(opcionObjeto, true);
                 break;
             case 3: // NADA
                 clean();
+                System.out.print("TÚ: ");
                 doRest(1);
                 break;
         }
