@@ -671,7 +671,7 @@ public int characterData(int indice) {
             chName = "Mago";
             chLine1 = "       /\\       * ";
             chLine2 = "      /  \\      | ";
-            chLine3 = "     /____\\    | ";
+            chLine3 = "     /____\\     | ";
             chLine4 = "    ( o  o )    | ";
             chLine5 = "    /| == |\\___/  ";
 
