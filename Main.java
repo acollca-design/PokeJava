@@ -15,37 +15,37 @@ int enemyCh = -1;
 
 
 // Datos personaje
-    String name = "";
+    String chName = "";
 
-    String line1 = "";
-    String line2 = "";
-    String line3 = "";
-    String line4 = "";
-    String line5 = "";
+    String chLine1 = "";
+    String chLine2 = "";
+    String chLine3 = "";
+    String chLine4 = "";
+    String chLine5 = "";
 
     // Ataques
-    int common1 = 0;
-    int common2 = 0;
-    int specialDamage = 0;
+    int chCommon1 = 0;
+    int chCommon2 = 0;
+    int chSpecialDamage = 0;
 
     // Estadisticas
-    int defense = 0;
-    int attack = 0;
-    int speed = 0;
-    int health = 0;
-    int energy = 0;
+    int chDefense = 0;
+    int chAttack = 0;
+    int chSpeed = 0;
+    int chHealth = 0;
+    int chEnergy = 0;
 
 
 // Datos de ataque
 String attackName = "";
-int damage;
-int consumedEnergy;
-int precision;
+    int attackDamage;
+    int attackConsumedEnergy;
+    int attackPrecision;
 
 
 // Datos de objetos
 String objectName = "";
-String objectDesc = "";
+    String objectDesc = "";
 
 
 
@@ -105,21 +105,21 @@ public void ataque(int id, int tipo) {
         idDefensor = playerCh;
     }
     personajes(idAtacante);
-    String nombreAtacante = name;
-    int atkAtacante = attack;
-    int maxEnergiaAtacante = energy;
+    String nombreAtacante = chName;
+    int atkAtacante = chAttack;
+    int maxEnergiaAtacante = chEnergy;
     //int idEspecial = specialDamage;
 
     personajes(idDefensor);
-    String nombreDefensor = name;
-    int defDefensor = defense;
+    String nombreDefensor = chName;
+    int defDefensor = chDefense;
 
     double modDefensa = 1.0;
 
 
 
     if (tipo == 1) {
-        playerEnergy = playerEnergy - consumedEnergy;
+        playerEnergy = playerEnergy - attackConsumedEnergy;
         if (playerEnergy > maxEnergiaAtacante) {
             playerEnergy = maxEnergiaAtacante;
         }
@@ -127,7 +127,7 @@ public void ataque(int id, int tipo) {
             playerEnergy = 0;
         }
     } else {
-        enemyEnergy = enemyEnergy - consumedEnergy;
+        enemyEnergy = enemyEnergy - attackConsumedEnergy;
         if (enemyEnergy > maxEnergiaAtacante) {
             enemyEnergy = maxEnergiaAtacante;
         }
@@ -139,12 +139,12 @@ public void ataque(int id, int tipo) {
     System.out.print(nombreAtacante + " usa " + attackName + "... ");
 
     int tiradaPrecision = rand.nextInt(1, 101);
-    if (tiradaPrecision > precision) {
+    if (tiradaPrecision > attackPrecision) {
         System.out.println("¡Falló!");
         return;
     }
 
-    double danoCalculado = damage + (atkAtacante * 0.3) - ((defDefensor * modDefensa) * 0.25);
+    double danoCalculado = attackDamage + (atkAtacante * 0.3) - ((defDefensor * modDefensa) * 0.25);
 
     int tiradaCritico = rand.nextInt(1, 101);
     if (tiradaCritico <= 10) {
@@ -188,24 +188,24 @@ public void enemyAI() {
         ataque(2, 2);
     } else {
         // Tengo full energía?
-        if (enemyEnergy >= energy) {
+        if (enemyEnergy >= chEnergy) {
             ataque(3, 2);
         } else {
             // Estoy en peligro?
-            if (enemyHealth < health * 0.35) {
+            if (enemyHealth < chHealth * 0.35) {
                 // Tengo bastante energía?
-                if (energy >= 20){
+                if (chEnergy >= 20){
                     int randomL = random.nextInt(1, 2);
-                    int ataqueId = (randomL == 1) ? common1 : common2;
+                    int ataqueId = (randomL == 1) ? chCommon1 : chCommon2;
                     ataque(ataqueId, 2);
                 } else {
                     // int randomL = random.nextInt(1, 2);
                     // usar objeto
                 }
             } else {
-                if (energy >= 20){
+                if (chEnergy >= 20){
                     int randomL = random.nextInt(1, 2);
-                    int ataqueId = (randomL == 1) ? common1 : common2;
+                    int ataqueId = (randomL == 1) ? chCommon1 : chCommon2;
                     ataque(ataqueId, 2);
                 } else {
                     // descansar / recuperar energía 
@@ -235,19 +235,19 @@ public void inicioJuego() {
         System.out.println();
 
         // Imprimir personaje
-        System.out.println(i + ". " + name);
+        System.out.println(i + ". " + chName);
 
-        System.out.println(line1);
-        System.out.println(line2);
-        System.out.println(line3);
-        System.out.println(line4);
-        System.out.println(line5);
+        System.out.println(chLine1);
+        System.out.println(chLine2);
+        System.out.println(chLine3);
+        System.out.println(chLine4);
+        System.out.println(chLine5);
     }
 
     playerCh = scanNum(personajes(0),1);
     personajes(playerCh);
     clean();
-    System.out.println("--> Has escogido a " + name);
+    System.out.println("--> Has escogido a " + chName);
 }
 
 
@@ -256,19 +256,19 @@ public void enemyCharacter() {
     enemyCh = random.nextInt(1, personajes(0));
     sleep(1000000000L);
     personajes(enemyCh);
-    System.out.println("¡¡ Vas a luchar contra " + name + " !!");
+    System.out.println("¡¡ Vas a luchar contra " + chName + " !!");
 }
 
 public void preBattle(){
-    personajes(playerCh); playerHealth = health; playerEnergy = (energy / 3) * 2;
-    personajes(enemyCh); enemyHealth = health; enemyEnergy = (energy / 3) * 2;
+    personajes(playerCh); playerHealth = chHealth; playerEnergy = (chEnergy / 3) * 2;
+    personajes(enemyCh); enemyHealth = chHealth; enemyEnergy = (chEnergy / 3) * 2;
 
     System.out.println();
-    personajes(playerCh); System.out.print(line1); System.out.print("     ╔╗  ╔╗╔═══╗     "); personajes(enemyCh); System.out.println(line1);
-    personajes(playerCh); System.out.print(line2); System.out.print("     ║╚╗╔╝║║╔═╗║     "); personajes(enemyCh); System.out.println(line2);
-    personajes(playerCh); System.out.print(line3); System.out.print("     ╚╗║║╔╝║╚══╗     "); personajes(enemyCh); System.out.println(line3);
-    personajes(playerCh); System.out.print(line4); System.out.print("      ║╚╝║ ╚══╗║     "); personajes(enemyCh); System.out.println(line4);
-    personajes(playerCh); System.out.print(line5); System.out.print("      ╚╗╔╝ ║╚═╝║     "); personajes(enemyCh); System.out.println(line5);
+    personajes(playerCh); System.out.print(chLine1); System.out.print("     ╔╗  ╔╗╔═══╗     "); personajes(enemyCh); System.out.println(chLine1);
+    personajes(playerCh); System.out.print(chLine2); System.out.print("     ║╚╗╔╝║║╔═╗║     "); personajes(enemyCh); System.out.println(chLine2);
+    personajes(playerCh); System.out.print(chLine3); System.out.print("     ╚╗║║╔╝║╚══╗     "); personajes(enemyCh); System.out.println(chLine3);
+    personajes(playerCh); System.out.print(chLine4); System.out.print("      ║╚╝║ ╚══╗║     "); personajes(enemyCh); System.out.println(chLine4);
+    personajes(playerCh); System.out.print(chLine5); System.out.print("      ╚╗╔╝ ║╚═╝║     "); personajes(enemyCh); System.out.println(chLine5);
     sleep(10000000000L);
     clean();
 }
@@ -348,30 +348,30 @@ public int combate(){
     System.out.println("========================================");
     personajes(enemyCh);
 
-    System.out.println("RIVAL: " + name);
-    lifeBars(health, enemyHealth, "■"); System.out.print(" "); System.out.println(enemyHealth + " / " + health);
-    lifeBars(energy, enemyEnergy, "*"); System.out.print(" "); System.out.println(enemyEnergy + " / " + energy);
+    System.out.println("RIVAL: " + chName);
+    lifeBars(chHealth, enemyHealth, "■"); System.out.print(" "); System.out.println(enemyHealth + " / " + chHealth);
+    lifeBars(chEnergy, enemyEnergy, "*"); System.out.print(" "); System.out.println(enemyEnergy + " / " + chEnergy);
     
     if (enemyHealth < 20 || enemyEnergy < 20) {deform();}
-    System.out.println(line1);
-    System.out.println(line2);
-    System.out.println(line3);
-    System.out.println(line4);
-    System.out.println(line5);
+    System.out.println(chLine1);
+    System.out.println(chLine2);
+    System.out.println(chLine3);
+    System.out.println(chLine4);
+    System.out.println(chLine5);
 
     System.out.println("----------------------------------------");
     personajes(playerCh);
 
-    System.out.println("TÚ: " + name);
-    lifeBars(health, playerHealth, "■"); System.out.print(" "); System.out.println(playerHealth + " / " + health);
-    lifeBars(energy, playerEnergy, "*"); System.out.print(" "); System.out.println(playerEnergy + " / " + energy);
+    System.out.println("TÚ: " + chName);
+    lifeBars(chHealth, playerHealth, "■"); System.out.print(" "); System.out.println(playerHealth + " / " + chHealth);
+    lifeBars(chEnergy, playerEnergy, "*"); System.out.print(" "); System.out.println(playerEnergy + " / " + chEnergy);
 
     if (playerHealth < 20 || playerEnergy < 20) {deform();}
-    System.out.println(line1);
-    System.out.println(line2);
-    System.out.println(line3);
-    System.out.println(line4);
-    System.out.println(line5);
+    System.out.println(chLine1);
+    System.out.println(chLine2);
+    System.out.println(chLine3);
+    System.out.println(chLine4);
+    System.out.println(chLine5);
 
     System.out.println("========================================");
 
@@ -399,21 +399,21 @@ public void lifeBars(int baseHealth, int actualHeath, String icon){
     System.out.print("]");
 }
 public void deform(){
-    line1 = "  " + line1;
-    line2 = "" + line2;
-    line3 = " " + line3;
-    line4 = "" + line4;
-    line5 = " " + line5;
+    chLine1 = "  " + chLine1;
+    chLine2 = "" + chLine2;
+    chLine3 = " " + chLine3;
+    chLine4 = "" + chLine4;
+    chLine5 = " " + chLine5;
 }
 
 public void combateMenuAtaque() {
     personajes(playerCh);
-    ataques(common1);
-    System.out.println("1. " + attackName + " | Daño: " + damage + " | Energía: -" + consumedEnergy);
-    ataques(common2);
-    System.out.println("2. " + attackName + " | Daño: " + damage + " | Energía: -" + consumedEnergy);
+    ataques(chCommon1);
+    System.out.println("1. " + attackName + " | Daño: " + attackDamage + " | Energía: -" + attackConsumedEnergy);
+    ataques(chCommon2);
+    System.out.println("2. " + attackName + " | Daño: " + attackDamage + " | Energía: -" + attackConsumedEnergy);
     // ataques(special); Special attack is not defined on the ataques main list
-    System.out.println("3. " + name + " thing" + " | Daño: " + damage + " | Energía: -" + consumedEnergy);
+    System.out.println("3. " + chName + " thing" + " | Daño: " + attackDamage + " | Energía: -" + attackConsumedEnergy);
     
 }
 
@@ -453,60 +453,60 @@ public int personajes(int indice) {
         case 0: // Hace como un lenght
             return 3;
         case 1:
-            name = "La Roca";
-            line1 = "    .---.__      ";
-            line2 = "  /  (O) (O)\\    ";
-            line3 = " |    .---.  |   ";
-            line4 = "  \\  '-----' /   ";
-            line5 = "   '-------'     ";
+            chName = "La Roca";
+            chLine1 = "    .---.__      ";
+            chLine2 = "  /  (O) (O)\\    ";
+            chLine3 = " |    .---.  |   ";
+            chLine4 = "  \\  '-----' /   ";
+            chLine5 = "   '-------'     ";
 
-            common1 = 1;
-            common2 = 3;
-            specialDamage = 1;
+            chCommon1 = 1;
+            chCommon2 = 3;
+            chSpecialDamage = 1;
 
-            defense = 95;
-            attack = 80;
-            speed = 25;
-            health = 130;
-            energy = 50;
+            chDefense = 95;
+            chAttack = 80;
+            chSpeed = 25;
+            chHealth = 130;
+            chEnergy = 50;
             break;
 
         case 2:
-            name = "Gatoso";
-            line1 = "    /\\_____/\\     ";
-            line2 = "   /  o   o  \\    ";
-            line3 = "  ( ==  ^  == )   ";
-            line4 = "   )         (    ";
-            line5 = "  (           )   ";
+            chName = "Gatoso";
+            chLine1 = "    /\\_____/\\     ";
+            chLine2 = "   /  o   o  \\    ";
+            chLine3 = "  ( ==  ^  == )   ";
+            chLine4 = "   )         (    ";
+            chLine5 = "  (           )   ";
 
-            common1 = 2;
-            common2 = 3;
-            specialDamage = 2;
+            chCommon1 = 2;
+            chCommon2 = 3;
+            chSpecialDamage = 2;
 
-            defense = 35;
-            attack = 85;
-            speed = 100;
-            health = 90;
-            energy = 120;
+            chDefense = 35;
+            chAttack = 85;
+            chSpeed = 100;
+            chHealth = 90;
+            chEnergy = 120;
             break;
 
         case 3:
-            name = "Turbo";
-            line1 = "    _______       ";
-            line2 = "  //  ||\\ \\       ";
-            line3 = " _//__||_\\ \\___   ";
-            line4 = " )  _          )  ";
-            line5 = " '-(_)------(_)-' ";
+            chName = "Turbo";
+            chLine1 = "    _______       ";
+            chLine2 = "  //  ||\\ \\       ";
+            chLine3 = " _//__||_\\ \\___   ";
+            chLine4 = " )  _          )  ";
+            chLine5 = " '-(_)------(_)-' ";
 
-            common1 = 2;
-            common2 = 3;
-            specialDamage = 3;
+            chCommon1 = 2;
+            chCommon2 = 3;
+            chSpecialDamage = 3;
 
-            defense = 60;
-            attack = 70;
-            speed = 75;
-            health = 105;
-            energy = 150;
+            chDefense = 60;
+            chAttack = 70;
+            chSpeed = 75;
+            chHealth = 105;
+            chEnergy = 150;
     }
     return 0;
 }
@@ -517,23 +517,23 @@ public int ataques(int indice){
                 return 3;
             case 1:
                 attackName = "Punch";
-                damage = 25;
-                consumedEnergy = 20;
-                precision = 95;
+                attackDamage = 25;
+                attackConsumedEnergy = 20;
+                attackPrecision = 95;
                 break;
 
             case 2:
                 attackName = "Dash";
-                damage = 20;
-                consumedEnergy = 25;
-                precision = 50;
+                attackDamage = 20;
+                attackConsumedEnergy = 25;
+                attackPrecision = 50;
                 break;
 
             case 3:
                 attackName = "Kick";
-                damage = 15;
-                consumedEnergy = 15;
-                precision = 60;
+                attackDamage = 15;
+                attackConsumedEnergy = 15;
+                attackPrecision = 60;
                 break;
 
         }
@@ -555,8 +555,8 @@ public int objetos(int indice, boolean usar){
                         System.out.println("Has recuperado 10 de vida!");
 
                         personajes(playerCh);
-                        if (playerHealth > health); {
-                            playerHealth = health;
+                        if (playerHealth > chHealth); {
+                            playerHealth = chHealth;
                         }
                         return 1;
                     } else {
@@ -577,8 +577,8 @@ public int objetos(int indice, boolean usar){
                         System.out.println("Has recuperado 30 de vida!");
 
                         personajes(playerCh);
-                        if (playerHealth > health); {
-                            playerHealth = health;
+                        if (playerHealth > chHealth); {
+                            playerHealth = chHealth;
                         }
                         return 1;
                     } else {
