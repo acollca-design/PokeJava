@@ -968,8 +968,8 @@ public int objectData(int indice, boolean usar, int type){
                 Random random = new Random();
                 int suerte = random.nextInt(1, 4 +1);
                 if (suerte <= 3){
-                    actionHealth += 20;
-                    System.out.println("Has recuperado 20 de vida!");
+                    actionHealth += 50;
+                    System.out.println("Has recuperado 50 de vida!");
 
                     characterData(playerCh);
                     if (actionHealth > actionMaxHealth) {
@@ -991,7 +991,7 @@ public int objectData(int indice, boolean usar, int type){
                 int suerte = random.nextInt(1, 5 +1);
                 if (suerte <= 3){
                     actionEnergy += 40;
-                    System.out.println("Has recuperado 25 de energía!");
+                    System.out.println("Has recuperado 40 de energía!");
 
                     characterData(playerCh);
                     if (actionEnergy > actionMaxEnergy) {
