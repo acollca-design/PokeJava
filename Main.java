@@ -56,65 +56,70 @@
 
 import java.util.Scanner;
 import java.util.Random;
-Scanner scan = new Scanner(System.in);
 
+
+public class Main {
+
+// === Datos globales ===
+
+static Scanner scan = new Scanner(System.in);
 
 // Datos de partida
-    int gamePlayedRounds = 0;
-    boolean gameEnemyCritical = false;
-    boolean gamePlayerCritical = false;
-    boolean gamePlayerArchievement = false;
+    static int gamePlayedRounds = 0;
+    static boolean gameEnemyCritical = false;
+    static boolean gamePlayerCritical = false;
+    static boolean gamePlayerArchievement = false;
 
-boolean gameInfiniteMode = false;
-    int gameInfiniteWins = 0;
+static boolean gameInfiniteMode = false;
+    static int gameInfiniteWins = 0;
 
 // Datos de jugadores
-int playerCh = -1;
-    int playerHealth = -1;
-    int playerEnergy = -1;
+static int playerCh = -1;
+    static int playerHealth = -1;
+    static int playerEnergy = -1;
 
-int enemyCh = -1;
-    int enemyHealth = -1;
-    int enemyEnergy = -1;
+static int enemyCh = -1;
+    static int enemyHealth = -1;
+    static int enemyEnergy = -1;
 
 
 // Datos personaje
-    String chName = "";
+    static String chName = "";
 
-    String chLine1 = "";
-    String chLine2 = "";
-    String chLine3 = "";
-    String chLine4 = "";
-    String chLine5 = "";
+    static String chLine1 = "";
+    static String chLine2 = "";
+    static String chLine3 = "";
+    static String chLine4 = "";
+    static String chLine5 = "";
 
     // Ataques
-    int chCommon1 = 0;
-    int chCommon2 = 0;
-    int chSpecialDamage = 0;
-    String chSpecialName = "";
+    static int chCommon1 = 0;
+    static int chCommon2 = 0;
+    static int chSpecialDamage = 0;
+    static String chSpecialName = "";
 
     // Estadisticas
-    int chDefense = 0;
-    int chAttack = 0;
-    int chSpeed = 0;
-    int chHealth = 0;
-    int chEnergy = 0;
+    static int chDefense = 0;
+    static int chAttack = 0;
+    static int chSpeed = 0;
+    static int chHealth = 0;
+    static int chEnergy = 0;
 
 
 // Datos de ataque
-String attackName = "";
-    int attackDamage = 0;
-    int attackConsumedEnergy = 0;
-    int attackPrecision = 0;
+static String attackName = "";
+    static int attackDamage = 0;
+    static int attackConsumedEnergy = 0;
+    static int attackPrecision = 0;
 
 
 // Datos de objetos
-String objectName = "";
-    String objectDesc = "";
+static String objectName = "";
+    static String objectDesc = "";
 
 
 
-void main(String[] args) {
+public static void main(String[] args) {
     boolean loop = false;
     boolean tutorial = false;
     int gamemode = 0;
@@ -195,7 +200,7 @@ void main(String[] args) {
 // === FUNCIONES AUXILIARES === 
 // (las que se usan mucho y son cortas, puramente lógica)
 
-public void sleep(long total) {
+public static void sleep(long total) {
     // This is the biggest chapuza ever made
     long bruh = 0;
     for(long i = 0; i < total; i++){
@@ -204,7 +209,7 @@ public void sleep(long total) {
     if (bruh == -1) {System.out.println("lol");}
 }
 
-public int scanNum(int max, int min) {
+public static int scanNum(int max, int min) {
     int input = scan.nextInt();
     while (input < min || input > max) {
         System.out.print("Esa opción no existe. Elige un número del " + min + " al " + max);
@@ -214,14 +219,14 @@ public int scanNum(int max, int min) {
     return input;
 }
 
-public void clean(){
+public static void clean(){
     for(int i = 0; i < 90; i++){
         System.out.println();
     }
 }
 
 
-public void doAttack(int id, int tipo) {
+public static void doAttack(int id, int tipo) {
     Random rand = new Random();
 
     int idAtacante;
@@ -302,7 +307,7 @@ public void doAttack(int id, int tipo) {
     }
 }
 
-public void doRest(int type){
+public static void doRest(int type){
     if (type == 1) {
         playerEnergy += 15;
         characterData(playerCh);
@@ -318,7 +323,7 @@ public void doRest(int type){
     }
 }
 
-public void enemyAI() {
+public static void enemyAI() {
     // https://i.redd.it/0qd13jgn1zb91.jpg
     characterData(enemyCh);
     System.out.print("RIVAL: ");
@@ -369,7 +374,7 @@ public void enemyAI() {
 // ===  FUNCIONES DE MENU   === 
 // (son más largas y procesan lógica)
 
-public void startGame() {
+public static void startGame() {
     
     // Comenzar con la presentación de los personajes y permitir escoger uno
     System.out.println(" -------------------------------------");
@@ -398,7 +403,7 @@ public void startGame() {
 }
 
 
-public void enemyCharacter() {
+public static void enemyCharacter() {
     Random random = new Random();
     enemyCh = random.nextInt(1, characterData(0) +1);
     sleep(1000000000L);
@@ -406,7 +411,7 @@ public void enemyCharacter() {
     System.out.println("¡¡ Vas a luchar contra " + chName + " !!");
 }
 
-public void preBattle(){
+public static void preBattle(){
     characterData(enemyCh); 
         enemyHealth = chHealth; 
         enemyEnergy = 40;
@@ -435,7 +440,7 @@ public void preBattle(){
     clean();
 }
 
-public void combatController(){
+public static void combatController(){
     boolean end = false;
     do {
         // Time to play
@@ -510,7 +515,7 @@ public void combatController(){
 
 }
 
-public int showCombatScreen(){
+public static int showCombatScreen(){
 
     if (gameInfiniteMode){
         System.out.println("=== PokeJava Infinite Mode ===");
@@ -555,7 +560,7 @@ public int showCombatScreen(){
     System.out.println();
     return opcion;
 }
-public void lifeBars(int baseHealth, int actualHeath, String icon){
+public static void lifeBars(int baseHealth, int actualHeath, String icon){
     int parts = baseHealth / 10;
     int i = 0;
 
@@ -570,7 +575,7 @@ public void lifeBars(int baseHealth, int actualHeath, String icon){
     }
     System.out.print("]");
 }
-public void deform(){
+public static void deform(){
     chLine1 = "  " + chLine1;
     chLine2 = "" + chLine2;
     chLine3 = " " + chLine3;
@@ -578,7 +583,7 @@ public void deform(){
     chLine5 = " " + chLine5;
 }
 
-public int showAttackMenu(int idCh) {
+public static int showAttackMenu(int idCh) {
     characterData(idCh);
     attackData(chCommon1);
     System.out.println("1. " + attackName + " | Daño: " + attackDamage + " | Energía: -" + attackConsumedEnergy + " | Precisión: " + attackPrecision );
@@ -601,7 +606,7 @@ public int showAttackMenu(int idCh) {
     return -1;
 }
 
-public void showObjectsMenu() {
+public static void showObjectsMenu() {
     for (int i = 1; i <= objectData(0, false, 1); i++){
         objectData(i, false,1);
         System.out.println(i + ". " + objectName);
@@ -609,7 +614,7 @@ public void showObjectsMenu() {
     }
 }
 
-public void endOfTheRoad(){
+public static void endOfTheRoad(){
     System.out.println();
     System.out.println("=== THE END. ===");
     if (gameInfiniteMode) {System.out.println("Infinite Mode");}
@@ -663,7 +668,7 @@ public void endOfTheRoad(){
     System.out.println();
 }
 
-public void showExplanation() {
+public static void showExplanation() {
     
     System.out.println("Vale, iremos rápido porque esto es aburrido -__-");
 
@@ -715,7 +720,7 @@ public void showExplanation() {
 // ===        DATOS         === 
 // (almacenan a los personajes, logos, ataques, etc. No tienen lógica)
 
-public void mainLogo() {
+public static void mainLogo() {
     if (gamePlayerArchievement) {for(int i = 0; i < 22; i++){System.out.print("\u2605" + "  ");} System.out.println();}
     System.out.println("██████╗  ██████╗ ██╗  ██╗███████╗     ██╗ █████╗ ██╗   ██╗ █████╗ ");
     System.out.println("██╔══██╗██╔═══██╗██║ ██╔╝██╔════╝     ██║██╔══██╗██║   ██║██╔══██╗");
@@ -729,7 +734,7 @@ public void mainLogo() {
     sleep(10000000000L);
 }
 
-public int characterData(int indice) {
+public static int characterData(int indice) {
     switch (indice) {
         case 0: // Hace como un lenght
             return 5;
@@ -836,7 +841,7 @@ public int characterData(int indice) {
     return 0;
 }
 
-public int attackData(int indice){
+public static int attackData(int indice){
         switch (indice) {
             case 0:
                 return 10;
@@ -920,7 +925,7 @@ public int attackData(int indice){
         return 0;
 }
 
-public int objectData(int indice, boolean usar, int type){
+public static int objectData(int indice, boolean usar, int type){
     int actionHealth = 0;
     int actionMaxHealth = 0;
     int actionEnergy = 0;
@@ -1011,4 +1016,6 @@ public int objectData(int indice, boolean usar, int type){
 
     }
     return 0;
+}
+
 }
