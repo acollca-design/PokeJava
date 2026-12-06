@@ -326,29 +326,33 @@ public void enemyAI() {
 
     // Tiene el jugador poca vida?
     if (playerHealth <= 20){
-        doAttack(2, 2);
+        int ataqueId = (random.nextInt(1,2 +1) == 1) ? chCommon1 : chCommon2;
+        doAttack(ataqueId, 2);
     } else {
-        // Tengo full energía?
-        if (enemyEnergy >= chEnergy) {
-            doAttack(3, 2);
+        // Tengo mucha energía?
+        attackData(99);
+        if (enemyEnergy >= attackConsumedEnergy) {
+            switch (random.nextInt(1,3 +1)) {
+                case 1:
+                    doAttack(chCommon1, 2);
+                    break;
+                case 2:
+                    doAttack(chCommon2, 2);
+                    break;
+                case 3:
+                    doAttack(99, 2);
+                    break;
+            }
         } else {
             // Estoy en peligro?
             if (enemyHealth < chHealth * 0.35) {
                 // Tengo bastante energía?
-                if (enemyHealth >= 20){
-                    // Ataco con algo
-                    int randomL = random.nextInt(1, 2 +1);
-                    int ataqueId = (randomL == 1) ? chCommon1 : chCommon2;
-                    doAttack(ataqueId, 2);
-                } else {
-                    objectData(3, true, 2);
-                }
+                objectData(random.nextInt(1,2 +1), true, 2);
             } else {
                 // Voy bien de energía?
                 if (enemyHealth >= 20){
                     // Ataco con algo
-                    int randomL = random.nextInt(1, 2 +1);
-                    int ataqueId = (randomL == 1) ? chCommon1 : chCommon2;
+                    int ataqueId = (random.nextInt(1,2 +1) == 1) ? chCommon1 : chCommon2;
                     doAttack(ataqueId, 2);
                 } else {
                     // Descanso
